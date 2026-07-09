@@ -184,9 +184,9 @@ const commonRepos = {
     windows: "https://github.com/IMKolganov/DataGateWin",
     windowsReleases: "https://github.com/IMKolganov/DataGateWin/releases/latest",
     android: "https://github.com/IMKolganov/DataGateAndroid",
-    androidReleases: "https://github.com/IMKolganov/DataGateAndroid/releases",
+    androidReleases: "https://github.com/IMKolganov/DataGateAndroid/releases/latest",
     linux: "https://github.com/IMKolganov/DataGateLinux",
-    linuxReleases: "https://github.com/IMKolganov/DataGateLinux/releases",
+    linuxReleases: "https://github.com/IMKolganov/DataGateLinux/releases/latest",
     server: "https://github.com/IMKolganov/OpenVpnGateMonitor",
     openVpnManager: "https://github.com/IMKolganov/DataGateOpenVpnManager",
     dashboardLive: "https://dash.datagateapp.com/",
@@ -326,9 +326,9 @@ export const translations: Record<Language, Translation> = {
             comingSoon: "Скоро",
             items: [
                 { id: "windows", name: "Windows", description: "Desktop client для Windows 10/11", href: commonRepos.windowsReleases, label: "Скачать" },
-                { id: "linux", name: "Linux", description: "Desktop client для Linux", href: commonRepos.linuxReleases, label: "Релизы" },
+                { id: "linux", name: "Linux", description: "Desktop client для Linux", href: commonRepos.linuxReleases, label: "Скачать" },
                 { id: "macos", name: "macOS", description: "Desktop client для Mac", label: "Скоро" },
-                { id: "android", name: "Android", description: "Мобильное приложение — APK и релизы GitHub", href: commonRepos.androidReleases, label: "Релизы" },
+                { id: "android", name: "Android", description: "Мобильное приложение — APK и релизы GitHub", href: commonRepos.androidReleases, label: "Скачать" },
                 {
                     id: "ios",
                     name: "iOS",
@@ -661,9 +661,9 @@ export const translations: Record<Language, Translation> = {
             comingSoon: "Coming soon",
             items: [
                 { id: "windows", name: "Windows", description: "Desktop client for Windows 10/11", href: commonRepos.windowsReleases, label: "Download" },
-                { id: "linux", name: "Linux", description: "Desktop client for Linux", href: commonRepos.linuxReleases, label: "Releases" },
+                { id: "linux", name: "Linux", description: "Desktop client for Linux", href: commonRepos.linuxReleases, label: "Download" },
                 { id: "macos", name: "macOS", description: "Desktop client for Mac", label: "Coming soon" },
-                { id: "android", name: "Android", description: "Mobile app — APK and GitHub releases", href: commonRepos.androidReleases, label: "Releases" },
+                { id: "android", name: "Android", description: "Mobile app — APK and GitHub releases", href: commonRepos.androidReleases, label: "Download" },
                 {
                     id: "ios",
                     name: "iOS",
@@ -996,9 +996,9 @@ export const translations: Record<Language, Translation> = {
             comingSoon: "Bientôt disponible",
             items: [
                 { id: "windows", name: "Windows", description: "Client desktop pour Windows 10/11", href: commonRepos.windowsReleases, label: "Télécharger" },
-                { id: "linux", name: "Linux", description: "Client desktop pour Linux", href: commonRepos.linuxReleases, label: "Publications" },
+                { id: "linux", name: "Linux", description: "Client desktop pour Linux", href: commonRepos.linuxReleases, label: "Télécharger" },
                 { id: "macos", name: "macOS", description: "Client desktop pour Mac", label: "Bientôt disponible" },
-                { id: "android", name: "Android", description: "Application mobile — APK et publications GitHub", href: commonRepos.androidReleases, label: "Publications" },
+                { id: "android", name: "Android", description: "Application mobile — APK et publications GitHub", href: commonRepos.androidReleases, label: "Télécharger" },
                 {
                     id: "ios",
                     name: "iOS",
@@ -1304,9 +1304,9 @@ export const translations: Record<Language, Translation> = {
             comingSoon: "Demnächst",
             items: [
                 { id: "windows", name: "Windows", description: "Desktop-Client für Windows 10/11", href: commonRepos.windowsReleases, label: "Download" },
-                { id: "linux", name: "Linux", description: "Desktop-Client für Linux", href: commonRepos.linuxReleases, label: "Releases" },
+                { id: "linux", name: "Linux", description: "Desktop-Client für Linux", href: commonRepos.linuxReleases, label: "Download" },
                 { id: "macos", name: "macOS", description: "Desktop-Client für Mac", label: "Demnächst" },
-                { id: "android", name: "Android", description: "Mobile App — APK und GitHub-Releases", href: commonRepos.androidReleases, label: "Releases" },
+                { id: "android", name: "Android", description: "Mobile App — APK und GitHub-Releases", href: commonRepos.androidReleases, label: "Download" },
                 {
                     id: "ios",
                     name: "iOS",
@@ -1612,9 +1612,9 @@ export const translations: Record<Language, Translation> = {
             comingSoon: "Σύντομα",
             items: [
                 { id: "windows", name: "Windows", description: "Desktop client για Windows 10/11", href: commonRepos.windowsReleases, label: "Λήψη" },
-                { id: "linux", name: "Linux", description: "Desktop client για Linux", href: commonRepos.linuxReleases, label: "Releases" },
+                { id: "linux", name: "Linux", description: "Desktop client για Linux", href: commonRepos.linuxReleases, label: "Λήψη" },
                 { id: "macos", name: "macOS", description: "Desktop client για Mac", label: "Σύντομα" },
-                { id: "android", name: "Android", description: "Mobile app — APK και GitHub releases", href: commonRepos.androidReleases, label: "Releases" },
+                { id: "android", name: "Android", description: "Mobile app — APK και GitHub releases", href: commonRepos.androidReleases, label: "Λήψη" },
                 {
                     id: "ios",
                     name: "iOS",

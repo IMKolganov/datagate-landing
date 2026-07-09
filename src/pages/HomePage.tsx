@@ -1,7 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { getLatestReleaseHref, isDownloadPlatformId } from "../constants/downloads";
 import { ROUTES } from "../constants/routes";
 import { DASHBOARD_LIVE_URL, DASHBOARD_SCREENSHOT_PATHS } from "../constants/dashboard";
+import { useLatestDownloadHrefs, type LatestDownloadHrefs } from "../hooks/useLatestDownloadHrefs";
 import { useLanguage } from "../i18n/LanguageProvider";
 import type { Translation } from "../i18n/translations";
 import styles from "./HomePage.module.css";
@@ -14,19 +16,30 @@ type DownloadTarget = {
     platformName?: string;
 };
 
-function detectDownloadTarget(downloadItems: DownloadItem[]): DownloadTarget {
+function detectDownloadTarget(
+    downloadItems: DownloadItem[],
+    latestDownloadHrefs: LatestDownloadHrefs,
+): DownloadTarget {
     if (typeof navigator === "undefined") {
         return { href: ROUTES.DOWNLOAD, isExternal: false };
     }
 
     const userAgent = navigator.userAgent.toLowerCase();
     const platform = navigator.platform.toLowerCase();
-    const getHref = (id: string): string | undefined => downloadItems.find((item) => item.id === id)?.href;
+    const getHref = (id: string): string | undefined => {
+        if (isDownloadPlatformId(id)) {
+            return latestDownloadHrefs[id] ?? getLatestReleaseHref(id);
+        }
+
+        return downloadItems.find((item) => item.id === id)?.href;
+    };
 
     if (userAgent.includes("android")) {
+        const href = getHref("android");
+
         return {
-            href: getHref("android") ?? ROUTES.DOWNLOAD,
-            isExternal: Boolean(getHref("android")),
+            href: href ?? ROUTES.DOWNLOAD,
+            isExternal: Boolean(href),
             platformName: downloadItems.find((item) => item.id === "android")?.name,
         };
     }
@@ -43,17 +56,21 @@ function detectDownloadTarget(downloadItems: DownloadItem[]): DownloadTarget {
     }
 
     if (platform.includes("win")) {
+        const href = getHref("windows");
+
         return {
-            href: getHref("windows") ?? ROUTES.DOWNLOAD,
-            isExternal: Boolean(getHref("windows")),
+            href: href ?? ROUTES.DOWNLOAD,
+            isExternal: Boolean(href),
             platformName: downloadItems.find((item) => item.id === "windows")?.name,
         };
     }
 
     if (platform.includes("linux") || platform.includes("x11")) {
+        const href = getHref("linux");
+
         return {
-            href: getHref("linux") ?? ROUTES.DOWNLOAD,
-            isExternal: Boolean(getHref("linux")),
+            href: href ?? ROUTES.DOWNLOAD,
+            isExternal: Boolean(href),
             platformName: downloadItems.find((item) => item.id === "linux")?.name,
         };
     }
@@ -71,14 +88,19 @@ function detectDownloadTarget(downloadItems: DownloadItem[]): DownloadTarget {
 
 export function HomePage(): React.JSX.Element {
     const { t } = useLanguage();
+    const downloadIds = React.useMemo(
+        () => t.download.items.map((item) => item.id),
+        [t.download.items],
+    );
+    const latestDownloadHrefs = useLatestDownloadHrefs(downloadIds);
     const [downloadTarget, setDownloadTarget] = React.useState<DownloadTarget>({
         href: ROUTES.DOWNLOAD,
         isExternal: false,
     });
 
     React.useEffect(() => {
-        setDownloadTarget(detectDownloadTarget(t.download.items));
-    }, [t.download.items]);
+        setDownloadTarget(detectDownloadTarget(t.download.items, latestDownloadHrefs));
+    }, [latestDownloadHrefs, t.download.items]);
 
     const primaryLabel = downloadTarget.platformName
         ? `${t.home.downloadFor} ${downloadTarget.platformName}`
