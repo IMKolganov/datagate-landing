@@ -1,4 +1,6 @@
 import React from "react";
+import { getLatestReleaseHref, isDownloadPlatformId } from "../constants/downloads";
+import { useLatestDownloadHrefs } from "../hooks/useLatestDownloadHrefs";
 import { useLanguage } from "../i18n/LanguageProvider";
 import styles from "./DownloadPage.module.css";
 
@@ -50,6 +52,11 @@ function PlatformIcon({ id }: { id: string }): React.JSX.Element {
 
 export function DownloadPage(): React.JSX.Element {
     const { t } = useLanguage();
+    const downloadIds = React.useMemo(
+        () => t.download.items.map((item) => item.id),
+        [t.download.items],
+    );
+    const latestDownloadHrefs = useLatestDownloadHrefs(downloadIds);
 
     return (
         <div className={styles.wrapper}>
@@ -73,6 +80,10 @@ export function DownloadPage(): React.JSX.Element {
                                     return null;
                                 }
 
+                                const href = isDownloadPlatformId(item.id)
+                                    ? latestDownloadHrefs[item.id] ?? getLatestReleaseHref(item.id)
+                                    : item.href;
+
                                 return (
                                     <li key={item.id} className={styles.item}>
                                         <div className={styles.iconWrap}>
@@ -91,9 +102,9 @@ export function DownloadPage(): React.JSX.Element {
                                                 <span className={styles.itemMeta}>
                                                     {group.label === "Desktop" ? t.download.desktop : t.download.mobile}
                                                 </span>
-                                                {item.href ? (
+                                                {href ? (
                                                     <a
-                                                        href={item.href}
+                                                        href={href}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
                                                         className={styles.link}
