@@ -1,4 +1,4 @@
-export type DownloadPlatformId = "windows" | "linux" | "android";
+export type DownloadPlatformId = "windows" | "linux" | "macos" | "android";
 
 type DownloadReleaseConfig = {
     owner: string;
@@ -30,6 +30,12 @@ export const DOWNLOAD_RELEASES: Record<DownloadPlatformId, DownloadReleaseConfig
         repo: "DataGateLinux",
         latestReleaseUrl: "https://github.com/IMKolganov/DataGateLinux/releases/latest",
         assetMatchers: [/^DataGateLinux-.+-linux-x86_64\.tar\.gz$/i],
+    },
+    macos: {
+        owner: GITHUB_OWNER,
+        repo: "DataGateMac",
+        latestReleaseUrl: "https://github.com/IMKolganov/DataGateMac/releases/latest",
+        assetMatchers: [/^DataGateMac-[\d.]+\.dmg$/i, /^DataGateMac\.dmg$/i],
     },
     android: {
         owner: GITHUB_OWNER,

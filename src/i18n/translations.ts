@@ -187,6 +187,8 @@ const commonRepos = {
     androidReleases: "https://github.com/IMKolganov/DataGateAndroid/releases/latest",
     linux: "https://github.com/IMKolganov/DataGateLinux",
     linuxReleases: "https://github.com/IMKolganov/DataGateLinux/releases/latest",
+    macos: "https://github.com/IMKolganov/DataGateMac",
+    macosReleases: "https://github.com/IMKolganov/DataGateMac/releases/latest",
     server: "https://github.com/IMKolganov/OpenVpnGateMonitor",
     openVpnManager: "https://github.com/IMKolganov/DataGateOpenVpnManager",
     dashboardLive: "https://dash.datagateapp.com/",
@@ -282,6 +284,11 @@ export const translations: Record<Language, Translation> = {
                     description: "Нативный desktop-клиент для Linux с тем же сценарием подключения, что и в DataGate.",
                     href: commonRepos.linux,
                 },
+                {
+                    name: "macOS client",
+                    description: "Нативный desktop-клиент для Mac на Apple Silicon с тем же сценарием подключения, что и в DataGate.",
+                    href: commonRepos.macos,
+                },
             ],
             serverRepos: [
                 {
@@ -327,7 +334,7 @@ export const translations: Record<Language, Translation> = {
             items: [
                 { id: "windows", name: "Windows", description: "Desktop client для Windows 10/11", href: commonRepos.windowsReleases, label: "Скачать" },
                 { id: "linux", name: "Linux", description: "Desktop client для Linux", href: commonRepos.linuxReleases, label: "Скачать" },
-                { id: "macos", name: "macOS", description: "Desktop client для Mac", label: "Скоро" },
+                { id: "macos", name: "macOS (Apple Silicon)", description: "Desktop client для Mac на Apple Silicon (M1 и новее)", href: commonRepos.macosReleases, label: "Скачать" },
                 { id: "android", name: "Android", description: "Мобильное приложение — APK и релизы GitHub", href: commonRepos.androidReleases, label: "Скачать" },
                 {
                     id: "ios",
@@ -422,7 +429,7 @@ export const translations: Record<Language, Translation> = {
             title: "О DataGate",
             paragraphs: [
                 "DataGate — это безопасная открытая экосистема OpenVPN и Xray с панелью управления. Проект ориентирован на приватность, прозрачность и современную инфраструктуру. Исходный код полностью открыт, поэтому систему можно проверять, разворачивать и использовать независимо.",
-                "DataGate включает Android-приложение, desktop-клиенты для Windows и Linux, а также web-панель для управления серверами OpenVPN и Xray и пользователями.",
+                "DataGate включает Android-приложение, desktop-клиенты для Windows, Linux и macOS, а также web-панель для управления серверами OpenVPN и Xray и пользователями.",
             ],
             privacyLead: "Подробнее о том, как обрабатываются данные, смотрите в ",
             privacyLink: "Политике конфиденциальности",
@@ -617,6 +624,11 @@ export const translations: Record<Language, Translation> = {
                     description: "Native desktop client for Linux with the same DataGate connection flow.",
                     href: commonRepos.linux,
                 },
+                {
+                    name: "macOS client",
+                    description: "Native desktop client for macOS on Apple Silicon with the same DataGate connection flow.",
+                    href: commonRepos.macos,
+                },
             ],
             serverRepos: [
                 {
@@ -662,7 +674,7 @@ export const translations: Record<Language, Translation> = {
             items: [
                 { id: "windows", name: "Windows", description: "Desktop client for Windows 10/11", href: commonRepos.windowsReleases, label: "Download" },
                 { id: "linux", name: "Linux", description: "Desktop client for Linux", href: commonRepos.linuxReleases, label: "Download" },
-                { id: "macos", name: "macOS", description: "Desktop client for Mac", label: "Coming soon" },
+                { id: "macos", name: "macOS (Apple Silicon)", description: "Desktop client for Mac on Apple Silicon (M1 and later)", href: commonRepos.macosReleases, label: "Download" },
                 { id: "android", name: "Android", description: "Mobile app — APK and GitHub releases", href: commonRepos.androidReleases, label: "Download" },
                 {
                     id: "ios",
@@ -757,7 +769,7 @@ export const translations: Record<Language, Translation> = {
             title: "About DataGate",
             paragraphs: [
                 "DataGate is a secure, open-source OpenVPN and Xray ecosystem with a management dashboard. It focuses on privacy, transparency, and modern infrastructure. The project is fully open source so anyone can audit, verify, and deploy it independently.",
-                "DataGate includes a mobile app for Android, desktop clients for Windows and Linux, and a web dashboard for managing OpenVPN and Xray servers and users.",
+                "DataGate includes a mobile app for Android, desktop clients for Windows, Linux, and macOS, and a web dashboard for managing OpenVPN and Xray servers and users.",
             ],
             privacyLead: "For details on how we handle your data, see our ",
             privacyLink: "Privacy Policy",
@@ -952,6 +964,11 @@ export const translations: Record<Language, Translation> = {
                     description: "Client desktop natif pour Linux avec le même flux de connexion DataGate.",
                     href: commonRepos.linux,
                 },
+                {
+                    name: "Client macOS",
+                    description: "Client desktop natif pour macOS Apple Silicon avec le même flux de connexion DataGate.",
+                    href: commonRepos.macos,
+                },
             ],
             serverRepos: [
                 {
@@ -997,7 +1014,7 @@ export const translations: Record<Language, Translation> = {
             items: [
                 { id: "windows", name: "Windows", description: "Client desktop pour Windows 10/11", href: commonRepos.windowsReleases, label: "Télécharger" },
                 { id: "linux", name: "Linux", description: "Client desktop pour Linux", href: commonRepos.linuxReleases, label: "Télécharger" },
-                { id: "macos", name: "macOS", description: "Client desktop pour Mac", label: "Bientôt disponible" },
+                { id: "macos", name: "macOS (Apple Silicon)", description: "Client desktop pour Mac Apple Silicon (M1 et suivants)", href: commonRepos.macosReleases, label: "Télécharger" },
                 { id: "android", name: "Android", description: "Application mobile — APK et publications GitHub", href: commonRepos.androidReleases, label: "Télécharger" },
                 {
                     id: "ios",
@@ -1065,7 +1082,7 @@ export const translations: Record<Language, Translation> = {
             title: "À propos de DataGate",
             paragraphs: [
                 "DataGate est un écosystème OpenVPN et Xray sécurisé et open source avec un tableau de bord d'administration. Le projet met l'accent sur la confidentialité, la transparence et une infrastructure moderne. Le code source est entièrement ouvert, ce qui permet un audit, une vérification et un déploiement indépendants.",
-                "DataGate comprend une application Android, des clients desktop pour Windows et Linux, ainsi qu'un tableau de bord web pour gérer les serveurs OpenVPN et Xray et les utilisateurs.",
+                "DataGate comprend une application Android, des clients desktop pour Windows, Linux et macOS, ainsi qu'un tableau de bord web pour gérer les serveurs OpenVPN et Xray et les utilisateurs.",
             ],
             privacyLead: "Pour savoir comment nous traitons vos données, consultez notre ",
             privacyLink: "Politique de confidentialité",
@@ -1260,6 +1277,11 @@ export const translations: Record<Language, Translation> = {
                     description: "Nativer Desktop-Client für Linux mit demselben DataGate-Verbindungsfluss.",
                     href: commonRepos.linux,
                 },
+                {
+                    name: "macOS-Client",
+                    description: "Nativer Desktop-Client für macOS auf Apple Silicon mit demselben DataGate-Verbindungsfluss.",
+                    href: commonRepos.macos,
+                },
             ],
             serverRepos: [
                 {
@@ -1305,7 +1327,7 @@ export const translations: Record<Language, Translation> = {
             items: [
                 { id: "windows", name: "Windows", description: "Desktop-Client für Windows 10/11", href: commonRepos.windowsReleases, label: "Download" },
                 { id: "linux", name: "Linux", description: "Desktop-Client für Linux", href: commonRepos.linuxReleases, label: "Download" },
-                { id: "macos", name: "macOS", description: "Desktop-Client für Mac", label: "Demnächst" },
+                { id: "macos", name: "macOS (Apple Silicon)", description: "Desktop-Client für Mac auf Apple Silicon (M1 und neuer)", href: commonRepos.macosReleases, label: "Download" },
                 { id: "android", name: "Android", description: "Mobile App — APK und GitHub-Releases", href: commonRepos.androidReleases, label: "Download" },
                 {
                     id: "ios",
@@ -1373,7 +1395,7 @@ export const translations: Record<Language, Translation> = {
             title: "Über DataGate",
             paragraphs: [
                 "DataGate ist ein sicheres Open-Source-Ökosystem für OpenVPN und Xray mit Verwaltungs-Dashboard. Das Projekt setzt auf Datenschutz, Transparenz und moderne Infrastruktur. Der gesamte Quellcode ist offen, sodass das System unabhängig geprüft, verifiziert und bereitgestellt werden kann.",
-                "DataGate umfasst eine Android-App, Desktop-Clients für Windows und Linux sowie ein Web-Dashboard zur Verwaltung von OpenVPN- und Xray-Servern und Benutzern.",
+                "DataGate umfasst eine Android-App, Desktop-Clients für Windows, Linux und macOS sowie ein Web-Dashboard zur Verwaltung von OpenVPN- und Xray-Servern und Benutzern.",
             ],
             privacyLead: "Details zum Umgang mit Ihren Daten finden Sie in unserer ",
             privacyLink: "Datenschutzerklärung",
@@ -1568,6 +1590,11 @@ export const translations: Record<Language, Translation> = {
                     description: "Native desktop client για Linux με την ίδια ροή σύνδεσης του DataGate.",
                     href: commonRepos.linux,
                 },
+                {
+                    name: "macOS client",
+                    description: "Native desktop client για macOS με Apple Silicon με την ίδια ροή σύνδεσης του DataGate.",
+                    href: commonRepos.macos,
+                },
             ],
             serverRepos: [
                 {
@@ -1613,7 +1640,7 @@ export const translations: Record<Language, Translation> = {
             items: [
                 { id: "windows", name: "Windows", description: "Desktop client για Windows 10/11", href: commonRepos.windowsReleases, label: "Λήψη" },
                 { id: "linux", name: "Linux", description: "Desktop client για Linux", href: commonRepos.linuxReleases, label: "Λήψη" },
-                { id: "macos", name: "macOS", description: "Desktop client για Mac", label: "Σύντομα" },
+                { id: "macos", name: "macOS (Apple Silicon)", description: "Desktop client για Mac με Apple Silicon (M1 και νεότερα)", href: commonRepos.macosReleases, label: "Λήψη" },
                 { id: "android", name: "Android", description: "Mobile app — APK και GitHub releases", href: commonRepos.androidReleases, label: "Λήψη" },
                 {
                     id: "ios",
@@ -1681,7 +1708,7 @@ export const translations: Record<Language, Translation> = {
             title: "Σχετικά με το DataGate",
             paragraphs: [
                 "Το DataGate είναι ένα ασφαλές, open-source οικοσύστημα OpenVPN και Xray με dashboard διαχείρισης. Εστιάζει στην ιδιωτικότητα, τη διαφάνεια και τη σύγχρονη υποδομή. Ο κώδικας είναι πλήρως ανοιχτός, ώστε να μπορεί να ελεγχθεί και να αναπτυχθεί ανεξάρτητα.",
-                "Το DataGate περιλαμβάνει Android εφαρμογή, desktop clients για Windows και Linux, καθώς και web dashboard για διαχείριση servers OpenVPN και Xray και χρηστών.",
+                "Το DataGate περιλαμβάνει Android εφαρμογή, desktop clients για Windows, Linux και macOS, καθώς και web dashboard για διαχείριση servers OpenVPN και Xray και χρηστών.",
             ],
             privacyLead: "Για λεπτομέρειες σχετικά με το πώς χειριζόμαστε τα δεδομένα σας, δείτε την ",
             privacyLink: "Πολιτική απορρήτου",

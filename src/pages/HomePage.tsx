@@ -76,9 +76,11 @@ function detectDownloadTarget(
     }
 
     if (platform.includes("mac")) {
+        const href = getHref("macos");
+
         return {
-            href: ROUTES.DOWNLOAD,
-            isExternal: false,
+            href: href ?? ROUTES.DOWNLOAD,
+            isExternal: Boolean(href),
             platformName: downloadItems.find((item) => item.id === "macos")?.name,
         };
     }
