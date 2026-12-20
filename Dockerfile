@@ -6,7 +6,8 @@ COPY package*.json ./
 RUN npm ci
 
 COPY . .
-RUN npm run build
+RUN npm run build \
+    && chmod -R a+rX /app/dist
 
 # Runtime stage
 FROM nginx:1.27-alpine
