@@ -17,7 +17,7 @@
     gap: var(--space-4);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1120px) {
     .inner {
         padding: var(--space-3) var(--space-3);
     }
@@ -104,7 +104,7 @@
     outline-offset: 2px;
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1121px) {
     .hamburger {
         display: none;
     }
@@ -160,10 +160,11 @@
 
 .link,
 .linkActive {
+    gap: 7px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0 16px;
+    padding: 0 10px;
     min-height: 44px;
     box-sizing: border-box;
     font-size: 0.875rem;
@@ -234,11 +235,6 @@
     color: var(--text-strong);
     background: var(--surface-hover-strong);
     border-color: var(--surface-border-strong);
-}
-
-.themeIcon {
-    font-size: 1rem;
-    line-height: 1;
 }
 
 .languageDropdown {
@@ -312,6 +308,7 @@
 
 .primaryAction,
 .secondaryAction {
+    gap: 8px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -353,7 +350,7 @@
     text-decoration: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1120px) {
     .logoTag {
         display: none;
     }
@@ -381,7 +378,8 @@
     }
 
     .header[data-menu-open] .navShell {
-        max-height: 520px;
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
         padding: 12px;
         opacity: 1;
         visibility: visible;

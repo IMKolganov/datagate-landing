@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { selectDownloadAsset, type DownloadPlatformId } from "./downloads";
+import { parseRelease, selectDownloadAsset, type DownloadPlatformId } from "./downloads";
 
 type AssetFixture = {
     name: string;
@@ -123,5 +123,28 @@ describe("selectDownloadAsset", () => {
         ]);
 
         expect(selectedAsset?.browser_download_url).toBe("https://example.com/DataGate1.0.12.apk");
+    });
+});
+
+describe("parseRelease", () => {
+    it("uses the matching installer size and the release publication date", () => {
+        expect(parseRelease("windows", {
+            tag_name: "v2",
+            published_at: "2026-10-12T10:00:00Z",
+            assets: [
+                { ...asset("DataGateWin.v2.zip"), size: 400 },
+                { ...asset("DataGateWin.Installer.exe"), size: 250 },
+            ],
+        })).toEqual({
+            href: "https://example.com/DataGateWin.Installer.exe",
+            bytes: 250,
+            version: "v2",
+            published: "2026-10-12T10:00:00Z",
+        });
+    });
+
+    it("falls back to the release page without invalid metadata", () => {
+        expect(parseRelease("linux", { tag_name: {}, published_at: "invalid", assets: null }))
+            .toEqual({ href: "https://github.com/IMKolganov/DataGateLinux/releases/latest" });
     });
 });

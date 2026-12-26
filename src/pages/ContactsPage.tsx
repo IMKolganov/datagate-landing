@@ -1,3 +1,5 @@
+import { PageIntro } from "../components/PageIntro";
+import { ActionIcon } from "../components/ActionIcon";
 import React, { useState } from "react";
 import { useLanguage } from "../i18n/LanguageProvider";
 import styles from "./ContactsPage.module.css";
@@ -14,61 +16,36 @@ export function ContactsPage(): React.JSX.Element {
         event.preventDefault();
 
         const subject = `${t.contacts.subjectPrefix}${name ? ` — ${name}` : ""}`;
-        const body = [
-            name ? `Name: ${name}` : "",
-            email ? `Email: ${email}` : "",
-            "",
-            message,
-        ]
-            .filter(Boolean)
-            .join("\n");
+        const details = [
+            name && `${t.contacts.formName}: ${name}`,
+            email && `${t.contacts.formEmail}: ${email}`,
+        ].filter(Boolean).join("\n");
+        const body = [details, message].filter(Boolean).join("\n\n");
 
         window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     };
 
     return (
         <div className={styles.wrapper}>
-            <h1 className={styles.title}>{t.contacts.title}</h1>
-            <p className={styles.subtitle}>{t.contacts.subtitle}</p>
+            <PageIntro icon="contacts" title={t.contacts.title} subtitle={t.contacts.subtitle} />
 
             <div className={styles.grid}>
                 <div className={styles.infoCard}>
-                    <span className={styles.kicker}>{t.contacts.emailLabel}</span>
-                    <h2 className={styles.cardTitle}>{t.contacts.cardTitle}</h2>
+                    <h2 className={styles.formTitle}>{t.contacts.emailLabel}</h2>
+                    <a className={styles.email} href={`mailto:${EMAIL}`}>
+                        <ActionIcon action="contacts" />{EMAIL}
+                    </a>
                     <p className={styles.cardText}>{t.contacts.cardText}</p>
-
-                    <div className={styles.emailPanel}>
-                        <span className={styles.emailLabel}>{t.contacts.emailLabel}</span>
-                        <p className={styles.email}>
-                            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-                        </p>
-                    </div>
-
-                    <div className={styles.featureList}>
-                        <div className={styles.featureItem}>
-                            <span className={styles.featureNumber}>01</span>
-                            <p className={styles.featureText}>Clients, server stack, releases, publishing questions.</p>
-                        </div>
-                        <div className={styles.featureItem}>
-                            <span className={styles.featureNumber}>02</span>
-                            <p className={styles.featureText}>No backend needed. The form opens a ready-to-send email draft.</p>
-                        </div>
-                    </div>
-
-                    <p className={styles.note}>{t.contacts.formNote}</p>
                 </div>
 
                 <form className={styles.formCard} onSubmit={handleSubmit}>
-                    <div className={styles.formHeader}>
-                        <span className={styles.formEyebrow}>Message</span>
-                        <h2 className={styles.formTitle}>{t.contacts.cardTitle}</h2>
-                    </div>
+                    <h2 className={styles.formTitle}>{t.contacts.cardTitle}</h2>
 
                     <label className={styles.field}>
                         <span className={styles.label}>{t.contacts.formName}</span>
                         <input
                             className={styles.input}
-                            type="text"
+                            type="text" autoComplete="name"
                             value={name}
                             onChange={(event) => setName(event.target.value)}
                             placeholder={t.contacts.formName}
@@ -79,7 +56,7 @@ export function ContactsPage(): React.JSX.Element {
                         <span className={styles.label}>{t.contacts.formEmail}</span>
                         <input
                             className={styles.input}
-                            type="email"
+                            type="email" autoComplete="email"
                             value={email}
                             onChange={(event) => setEmail(event.target.value)}
                             placeholder={t.contacts.formEmail}
@@ -98,9 +75,11 @@ export function ContactsPage(): React.JSX.Element {
                         />
                     </label>
 
-                    <button type="submit" className={styles.submit}>
+                    <button type="submit" className={styles.submit} aria-describedby="draft-note">
+                        <ActionIcon action="contacts" />
                         {t.contacts.formSubmit}
                     </button>
+                    <p id="draft-note" className={styles.note}>{t.contacts.formNote}</p>
                 </form>
             </div>
         </div>
