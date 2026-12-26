@@ -84,13 +84,13 @@
 }
 
 .acceptButton {
-    color: var(--btn-solid-fg);
-    background: var(--btn-gradient);
-    border: 1px solid var(--btn-gradient-border);
+    color: var(--text-default);
+    background: var(--surface-subtle);
+    border: 1px solid var(--surface-border);
 }
 
 .acceptButton:hover {
-    filter: brightness(1.05);
+    background: var(--surface-hover);
 }
 
 @media (max-width: 640px) {
@@ -105,5 +105,29 @@
     .acceptButton,
     .rejectButton {
         flex: 1 1 calc(50% - 5px);
+    }
+}
+
+@media (max-width: 640px) {
+    .banner {
+        padding: 12px;
+        inset-inline: 8px;
+        bottom: 8px;
+        max-height: 40dvh;
+        overflow: auto;
+    }
+
+    .inner, .copy {
+        gap: 6px;
+    }
+
+    .description {
+        font-size: .8125rem;
+        line-height: 1.35;
+    }
+
+    .actions button {
+        padding: 4px 6px;
+        overflow-wrap: anywhere;
     }
 }

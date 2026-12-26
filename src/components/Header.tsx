@@ -1,3 +1,4 @@
+import { ActionIcon } from "./ActionIcon";
 import React, { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { ROUTES } from "../constants/routes";
@@ -26,12 +27,12 @@ export function Header(): React.JSX.Element {
         setLanguageOpen(false);
     };
     const navItems = [
-        { to: ROUTES.HOME, label: t.header.nav.home },
-        { to: ROUTES.DOWNLOAD, label: t.header.nav.download },
-        { to: ROUTES.SERVER, label: t.header.nav.server },
-        { to: ROUTES.CONTACTS, label: t.header.nav.contacts },
-        { to: ROUTES.ABOUT, label: t.header.nav.about },
-    ];
+        { to: ROUTES.HOME, icon: "home" },
+        { to: ROUTES.DOWNLOAD, icon: "download" },
+        { to: ROUTES.SERVER, icon: "server" },
+        { to: ROUTES.CONTACTS, icon: "contacts" },
+        { to: ROUTES.ABOUT, icon: "about" },
+    ] as const;
 
     return (
         <header className={styles.header} data-menu-open={menuOpen || undefined}>
@@ -75,14 +76,15 @@ export function Header(): React.JSX.Element {
 
                 <nav id="main-nav" className={styles.navShell} aria-label={t.header.navAria}>
                     <div className={styles.nav}>
-                        {navItems.map(({ to, label }) => (
+                        {navItems.map(({ to, icon }) => (
                             <NavLink
                                 key={to}
                                 to={to}
                                 className={({ isActive }) => (isActive ? styles.linkActive : styles.link)}
                                 onClick={closeMenu}
                             >
-                                {label}
+                                <ActionIcon action={icon} />
+                                {t.header.nav[icon]}
                             </NavLink>
                         ))}
                     </div>
@@ -95,9 +97,7 @@ export function Header(): React.JSX.Element {
                             aria-label={themeLabel}
                             title={themeLabel}
                         >
-                            <span className={styles.themeIcon} aria-hidden="true">
-                                {theme === "dark" ? "☀" : "☾"}
-                            </span>
+                            <ActionIcon action={theme === "dark" ? "sun" : "moon"} />
                         </button>
                         <div
                             className={styles.languageDropdown}
@@ -111,6 +111,7 @@ export function Header(): React.JSX.Element {
                                 aria-label={t.meta.language}
                                 onClick={() => setLanguageOpen((value) => !value)}
                             >
+                                <ActionIcon action="language" />
                                 <span>{LANGUAGE_LABELS[language]}</span>
                                 <span className={styles.languageChevron} aria-hidden="true">
                                     ▾
@@ -134,6 +135,7 @@ export function Header(): React.JSX.Element {
                             </div>
                         </div>
                         <Link to={ROUTES.DOWNLOAD} className={styles.primaryAction} onClick={closeMenu}>
+                            <ActionIcon action="download" />
                             {t.header.getDataGate}
                         </Link>
                     </div>

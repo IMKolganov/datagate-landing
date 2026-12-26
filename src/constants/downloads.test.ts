@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { selectDownloadAsset, type DownloadPlatformId } from "./downloads";
+import { parseRelease, selectDownloadAsset, type DownloadPlatformId } from "./downloads";
 
 type AssetFixture = {
     name: string;
@@ -46,6 +46,13 @@ const linuxReleaseAssets = [
     ["v1.0.0", ["DataGateLinux-1.0.0-linux-x86_64.tar.gz"]],
 ] as const;
 
+const macosReleaseAssets = [
+    ["1.0.3", ["DataGateMac-1.0.3.dmg", "DataGateMac-1.0.3.dmg.sha256"]],
+    ["1.0.2", ["DataGateMac-1.0.2.dmg"]],
+    ["1.0.1", ["DataGateMac-1.0.1.dmg"]],
+    ["1.0.0", ["DataGateMac.dmg"]],
+] as const;
+
 describe("selectDownloadAsset", () => {
     it.each(windowsReleaseAssets)(
         "selects the Windows installer for release %s",
@@ -83,14 +90,24 @@ describe("selectDownloadAsset", () => {
         },
     );
 
+    it.each(macosReleaseAssets)(
+        "selects the macOS Apple Silicon DMG for release %s",
+        (_, assetNames) => {
+            const selectedAsset = selectDownloadAsset("macos", assetNames.map(asset));
+
+            expect(selectedAsset?.name).toBe(assetNames[0]);
+        },
+    );
+
     it("does not select unrelated assets", () => {
         const unrelatedAssets = [
             asset("DataGateWin.v1.0.12.zip"),
             asset("DataGateAndroid.aab"),
+            asset("DataGateMac-1.0.3.dmg.sha256"),
             asset("checksums.txt"),
         ];
 
-        const platforms: DownloadPlatformId[] = ["windows", "android", "linux"];
+        const platforms: DownloadPlatformId[] = ["windows", "android", "linux", "macos"];
 
         for (const platform of platforms) {
             expect(selectDownloadAsset(platform, unrelatedAssets)).toBeUndefined();
@@ -106,5 +123,28 @@ describe("selectDownloadAsset", () => {
         ]);
 
         expect(selectedAsset?.browser_download_url).toBe("https://example.com/DataGate1.0.12.apk");
+    });
+});
+
+describe("parseRelease", () => {
+    it("uses the matching installer size and the release publication date", () => {
+        expect(parseRelease("windows", {
+            tag_name: "v2",
+            published_at: "2026-10-12T10:00:00Z",
+            assets: [
+                { ...asset("DataGateWin.v2.zip"), size: 400 },
+                { ...asset("DataGateWin.Installer.exe"), size: 250 },
+            ],
+        })).toEqual({
+            href: "https://example.com/DataGateWin.Installer.exe",
+            bytes: 250,
+            version: "v2",
+            published: "2026-10-12T10:00:00Z",
+        });
+    });
+
+    it("falls back to the release page without invalid metadata", () => {
+        expect(parseRelease("linux", { tag_name: {}, published_at: "invalid", assets: null }))
+            .toEqual({ href: "https://github.com/IMKolganov/DataGateLinux/releases/latest" });
     });
 });

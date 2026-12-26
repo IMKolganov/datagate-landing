@@ -45,3 +45,7 @@
 .containerFullBleed {
     width: 100%;
 }
+
+@media (max-width: 640px) {
+    .main { padding: 20px 16px 24px; }
+}

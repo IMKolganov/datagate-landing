@@ -1,140 +1,138 @@
 .wrapper {
-    width: 100%;
-    padding-top: 8px;
+    max-width: 1248px;
+    margin: auto;
+    padding: 32px 24px 0;
+    overflow-wrap: anywhere;
 }
 
-.title {
-    font-size: clamp(2.25rem, 5vw, 3.25rem);
-    font-weight: 600;
-    margin: 0 0 var(--space-3) 0;
-    text-align: center;
-    letter-spacing: -0.03em;
+.wrapper :where(h2, h3, h4, ul, li), :where(.monitor, .section, .infrastructure) p { margin: 0; }
+.wrapper h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.025em; }
+.wrapper h3 { font-size: 1.18rem; }
+.wrapper h4 { font-size: 1rem; line-height: 1.35; color: var(--text-strong); }
+.section p, .monitor p { line-height: 1.55; }
+
+.monitor {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(24px, 4vw, 54px);
+    align-items: center;
+    padding: clamp(24px, 3.5vw, 46px);
+    background: radial-gradient(ellipse at 87% 35%, var(--accent-chip-bg), transparent 68%), var(--surface-card);
+    border: 1px solid var(--border-default);
+    border-radius: 22px;
 }
 
-.subtitle {
-    margin: 0 0 var(--space-4) 0;
-    font-size: 1.125rem;
+.monitor h2 { margin-bottom: 14px; }
+.monitor figure { margin: 16px auto 0; }
+.monitor figcaption, .monitor .note {
     color: var(--text-muted);
-    text-align: center;
+    font-size: .875rem;
+    line-height: 1.5;
 }
+.monitor .note { margin-top: 12px; }
 
-.demoBlock {
-    margin: 0 auto var(--space-5);
-    text-align: center;
-}
-
-.demoLink {
+.demo {
+    margin-top: 22px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    padding: 0 20px;
-    color: var(--text-strong);
-    background: var(--accent-btn-bg);
-    border: 1px solid var(--accent-btn-border);
+    gap: 10px;
     border-radius: 10px;
+    padding: 12px 20px;
+    background: #1966db;
     font-weight: 600;
-    text-decoration: none;
-    transition:
-        background 0.2s ease,
-        border-color 0.2s ease;
+    color: white;
 }
 
-.demoNote {
-    max-width: 640px;
-    margin: var(--space-3) auto 0;
-    font-size: 0.9375rem;
-    line-height: 1.55;
-    color: var(--text-muted);
-}
+.demo:hover { background: #1255bb; text-decoration: none; }
+.section { margin-top: clamp(36px, 5vw, 64px); }
+.section h2 { margin-bottom: 22px; }
 
-.demoLink:hover {
-    background: var(--accent-btn-bg-hover);
-    border-color: var(--accent-btn-border-hover);
-    text-decoration: none;
-    color: var(--text-strong);
-}
-
-.content {
-    line-height: 1.6;
-    padding: clamp(24px, 4vw, 40px);
-    background: var(--surface-card);
-    border: 1px solid var(--border-muted);
-    border-radius: 24px;
-}
-
-.content p:last-child {
-    margin-bottom: 0;
-}
-
-.featureList {
+.features, .repos {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-3);
-    margin: 0 0 var(--space-4);
-    padding: 0;
-    list-style: none;
+    gap: 18px;
 }
 
-.featureItem {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: var(--space-3);
-    background: var(--surface-subtle);
-    border: 1px solid var(--border-muted);
-    border-radius: 14px;
-}
-
-.featureItem strong {
-    font-size: 0.9375rem;
-}
-
-.featureItem span {
-    color: var(--text-muted);
-    font-size: 0.9375rem;
-    line-height: 1.5;
-}
-
-.repoList {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3);
-    margin-bottom: var(--space-4);
-}
-
-.repoCard {
-    padding: var(--space-4);
-    background: var(--surface-subtle);
-    border: 1px solid var(--border-muted);
+.group, .repos a {
+    padding: clamp(18px, 2vw, 26px);
+    border: 1px solid var(--border-default);
     border-radius: 16px;
+    background: var(--surface-card-repo);
 }
 
-.repoName {
-    margin: 0 0 var(--space-2);
-    font-size: 1.0625rem;
+.group h3 {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-default);
 }
 
-.repoDescription {
-    margin: 0 0 var(--space-3);
-    color: var(--text-muted);
+.group ul { padding: 0; list-style: none; }
+.group li, .repos h3, .github {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-.repoLink {
-    display: inline-flex;
-    color: var(--accent-soft-fg);
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.repoLink:hover {
-    text-decoration: underline;
+.group li { align-items: flex-start; margin-top: 22px; }
+.group p { margin-top: 5px; font-size: .925rem; color: var(--text-muted); }
+.icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--accent-chip-bg);
     color: var(--accent-fg);
 }
 
-@media (max-width: 900px) {
-    .featureList,
-    .repoList {
-        grid-template-columns: 1fr;
-    }
+.repos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.repos a {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--text-strong);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.repos a:is(:hover, :focus-visible) {
+    border-color: var(--accent-fg);
+    box-shadow: 0 6px 24px var(--accent-chip-bg);
+    text-decoration: none;
+}
+
+.github {
+    margin-top: auto;
+    color: var(--accent-soft-fg);
+    font-size: .875rem;
+    font-weight: 600;
+    gap: 8px;
+}
+
+.infrastructure {
+    margin-top: 24px;
+    padding: 18px 22px;
+    border-radius: 14px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-default);
+}
+
+.infrastructure summary { cursor: pointer; font-weight: 600; }
+.infrastructure summary::marker { color: var(--accent-fg); }
+.infrastructure p { margin-top: 14px; max-width: 80ch; }
+
+@media (max-width: 960px) {
+    .monitor { grid-template-columns: 1fr; text-align: center; }
+    .features { grid-template-columns: 1fr; }
+    .group ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+
+@media (max-width: 760px) {
+    .wrapper { padding: 20px 16px 0; }
+    .group ul, .repos { grid-template-columns: 1fr; gap: 0; }
+    .repos, .features { gap: 12px; }
+    .monitor { padding: 20px 14px; }
+    .demo { width: 100%; }
+    .group li { margin-top: 16px; }
+    .section h2 { margin-bottom: 16px; }
 }

@@ -1,16 +1,16 @@
+import { PageIntro } from "../components/PageIntro";
 import React from "react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "../constants/routes";
 import { useLanguage } from "../i18n/LanguageProvider";
-import styles from "./PrivacyPage.module.css";
+import styles from "./DocumentPage.module.css";
 
 export function PrivacyPage(): React.JSX.Element {
     const { t } = useLanguage();
 
     return (
         <div className={styles.wrapper}>
-            <h1 className={styles.title}>{t.privacy.title}</h1>
-            <p className="muted">{t.meta.lastUpdated}</p>
+            <PageIntro icon="privacy" title={t.privacy.title} subtitle={t.meta.lastUpdated} />
 
             <div className="prose">
                 <p>{t.privacy.intro}</p>
@@ -85,7 +85,7 @@ export function PrivacyPage(): React.JSX.Element {
 
                 <h2>{t.privacy.contactTitle}</h2>
                 <p>
-                    {t.privacy.contactText} <strong>imkolganov@gmail.com</strong>
+                    {t.privacy.contactText} <a href="mailto:imkolganov@gmail.com">imkolganov@gmail.com</a>
                 </p>
                 <p>
                     {t.privacy.deleteLead}

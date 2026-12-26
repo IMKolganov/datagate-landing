@@ -1,14 +1,14 @@
+import { PageIntro } from "../components/PageIntro";
 import React from "react";
 import { useLanguage } from "../i18n/LanguageProvider";
-import styles from "./DeleteAccountPage.module.css";
+import styles from "./DocumentPage.module.css";
 
 export function DeleteAccountPage(): React.JSX.Element {
     const { t } = useLanguage();
 
     return (
         <div className={styles.wrapper}>
-            <h1 className={styles.title}>{t.deleteAccount.title}</h1>
-            <p className="muted">{t.meta.lastUpdated}</p>
+            <PageIntro icon="delete" title={t.deleteAccount.title} subtitle={t.meta.lastUpdated} />
 
             <div className="prose">
                 <p>{t.deleteAccount.intro}</p>
@@ -16,7 +16,7 @@ export function DeleteAccountPage(): React.JSX.Element {
                 <h2>{t.deleteAccount.requestTitle}</h2>
                 <div className="panel">
                     <p>{t.deleteAccount.requestLead}</p>
-                    <p><strong>imkolganov@gmail.com</strong></p>
+                    <p><a href="mailto:imkolganov@gmail.com">imkolganov@gmail.com</a></p>
                     <p><strong>{t.deleteAccount.requestSubject}</strong></p>
                 </div>
 
