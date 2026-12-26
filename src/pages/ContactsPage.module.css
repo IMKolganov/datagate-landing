@@ -1,22 +1,4 @@
-.wrapper {
-    width: 100%;
-    padding-top: 8px;
-}
-
-.title {
-    font-size: clamp(2.25rem, 5vw, 3.25rem);
-    font-weight: 600;
-    margin: 0 0 var(--space-3) 0;
-    text-align: center;
-    letter-spacing: -0.03em;
-}
-
-.subtitle {
-    margin: 0 0 var(--space-5) 0;
-    font-size: 1.125rem;
-    color: var(--text-muted);
-    text-align: center;
-}
+.wrapper { width: 100%; }
 
 .grid {
     display: grid;
@@ -27,130 +9,34 @@
 
 .infoCard,
 .formCard {
-    padding: clamp(24px, 4vw, 36px);
+    min-width: 0;
+    padding: clamp(18px, 3vw, 30px);
     background: var(--surface-card);
     border: 1px solid var(--border-muted);
     border-radius: 24px;
 }
 
 .infoCard {
-    position: relative;
-    overflow: hidden;
     background: var(--surface-contact-accent);
 }
 
-.kicker {
-    display: inline-block;
-    margin-bottom: 12px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent-soft-fg);
-}
-
-.cardTitle {
-    margin: 0 0 var(--space-3) 0;
-    max-width: 12ch;
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1;
-}
-
-.cardText {
-    margin: 0 0 var(--space-4) 0;
-    color: var(--text-muted);
-    line-height: 1.7;
-    max-width: 46ch;
-}
-
-.emailPanel {
-    padding: 18px 20px;
-    margin-bottom: var(--space-4);
-    background: var(--surface-subtle);
-    border: 1px solid var(--border-muted);
-    border-radius: 16px;
-}
-
-.emailLabel {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-}
-
-.email {
-    margin: 0;
-    font-size: 1.25rem;
-    font-weight: 600;
-}
-
-.email a {
-    color: var(--text-strong);
-}
-
-.featureList {
-    display: grid;
-    gap: 16px;
-    margin-bottom: var(--space-4);
-}
-
-.featureItem {
-    display: grid;
-    grid-template-columns: 40px 1fr;
-    gap: 14px;
-    align-items: start;
-}
-
-.featureNumber {
-    display: inline-flex;
+.email, .submit {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    color: var(--text-strong);
-    background: var(--surface-subtle);
-    border: 1px solid var(--surface-border);
-    border-radius: 12px;
-    font-size: 0.8125rem;
-    font-weight: 700;
+    gap: 8px;
+    overflow-wrap: anywhere;
 }
 
-.featureText {
-    margin: 0;
-    padding-top: 6px;
-    color: var(--text-muted);
-    line-height: 1.6;
-}
-
-.note {
-    margin: 0;
-    font-size: 0.9375rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-}
+.email { margin-top: 16px; font-weight: 600; }
+.cardText { margin: 20px 0 0; color: var(--text-muted); }
+.note { margin: 0; color: var(--text-muted); font-size: .9rem; }
+.submit { justify-content: center; }
 
 .formCard {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
     background: var(--surface-contact-panel);
-}
-
-.formHeader {
-    margin-bottom: 4px;
-}
-
-.formEyebrow {
-    display: inline-block;
-    margin-bottom: 10px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent-soft-fg);
 }
 
 .formTitle {
@@ -202,8 +88,8 @@
     min-height: 48px;
     padding: 0 18px;
     color: #ffffff;
-    background: var(--btn-gradient);
-    border: 1px solid var(--btn-gradient-border);
+    background: #1966db;
+    border: 1px solid transparent;
     border-radius: 10px;
     font: inherit;
     font-weight: 600;

@@ -1,0 +1,18 @@
+.wrapper {
+    max-width: 800px;
+    margin: auto;
+}
+
+.wrapper :global(.prose) {
+    padding: clamp(18px, 4vw, 36px);
+    background: var(--surface-card);
+    border: 1px solid var(--border-default);
+    border-radius: 16px;
+    line-height: 1.65;
+}
+
+.wrapper :global(.panel) { margin: 16px 0; padding: 16px; }
+.wrapper p:last-child { margin-bottom: 0; }
+.wrapper li { margin-bottom: 8px; }
+.wrapper ul { padding-left: 1.3em; }
+.wrapper li::marker { color: var(--accent-fg); }

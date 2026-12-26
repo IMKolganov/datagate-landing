@@ -1,3 +1,4 @@
+import { PageIntro } from "../components/PageIntro";
 import React from "react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "../constants/routes";
@@ -9,7 +10,7 @@ export function AboutPage(): React.JSX.Element {
 
     return (
         <div className={styles.wrapper}>
-            <h1 className={styles.title}>{t.about.title}</h1>
+            <PageIntro icon="about" title={t.about.title} />
             <div className={`${styles.content} prose`}>
                 {t.about.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>

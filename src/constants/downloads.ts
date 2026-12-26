@@ -8,11 +8,14 @@ type DownloadReleaseConfig = {
 };
 
 type GitHubReleaseAsset = {
+    size?: number;
     name: string;
     browser_download_url: string;
 };
 
 type GitHubReleaseResponse = {
+    tag_name?: unknown;
+    published_at?: unknown;
     assets?: unknown;
 };
 
@@ -45,7 +48,8 @@ export const DOWNLOAD_RELEASES: Record<DownloadPlatformId, DownloadReleaseConfig
     },
 };
 
-const latestDownloadHrefCache = new Map<DownloadPlatformId, Promise<string>>();
+export type Release = { href: string; version?: string; bytes?: number; published?: string };
+const releases = new Map<DownloadPlatformId, Promise<Release>>();
 
 export function isDownloadPlatformId(id: string): id is DownloadPlatformId {
     return Object.hasOwn(DOWNLOAD_RELEASES, id);
@@ -62,19 +66,26 @@ export function selectDownloadAsset(
     return pickDownloadAsset(rawAssets, DOWNLOAD_RELEASES[platformId].assetMatchers);
 }
 
-export function getLatestDownloadHref(platformId: DownloadPlatformId): Promise<string> {
-    const cachedHref = latestDownloadHrefCache.get(platformId);
-
-    if (cachedHref) {
-        return cachedHref;
-    }
-
-    const hrefPromise = fetchLatestDownloadHref(platformId);
-    latestDownloadHrefCache.set(platformId, hrefPromise);
-    return hrefPromise;
+export function getRelease(id: DownloadPlatformId): Promise<Release> {
+    const cached = releases.get(id);
+    if (cached) return cached;
+    const pending = fetchRelease(id);
+    releases.set(id, pending);
+    return pending;
 }
 
-async function fetchLatestDownloadHref(platformId: DownloadPlatformId): Promise<string> {
+export function parseRelease(id: DownloadPlatformId, data: GitHubReleaseResponse): Release {
+    const asset = selectDownloadAsset(id, data.assets);
+    return {
+        href: asset?.browser_download_url ?? getLatestReleaseHref(id),
+        version: typeof data.tag_name === "string" ? data.tag_name : undefined,
+        bytes: typeof asset?.size === "number" && asset.size > 0 ? asset.size : undefined,
+        published: typeof data.published_at === "string" && Number.isFinite(Date.parse(data.published_at))
+            ? data.published_at : undefined,
+    };
+}
+
+async function fetchRelease(platformId: DownloadPlatformId): Promise<Release> {
     const config = DOWNLOAD_RELEASES[platformId];
     const apiUrl = `https://api.github.com/repos/${config.owner}/${config.repo}/releases/latest`;
 
@@ -86,15 +97,12 @@ async function fetchLatestDownloadHref(platformId: DownloadPlatformId): Promise<
         });
 
         if (!response.ok) {
-            return config.latestReleaseUrl;
+            return { href: config.latestReleaseUrl };
         }
 
-        const release = await response.json() as GitHubReleaseResponse;
-        const asset = selectDownloadAsset(platformId, release.assets);
-
-        return asset?.browser_download_url ?? config.latestReleaseUrl;
+        return parseRelease(platformId, await response.json());
     } catch {
-        return config.latestReleaseUrl;
+        return { href: config.latestReleaseUrl };
     }
 }
 
@@ -130,4 +138,16 @@ function isGitHubReleaseAsset(asset: unknown): asset is GitHubReleaseAsset {
         && "browser_download_url" in asset
         && typeof asset.browser_download_url === "string"
     );
+}
+
+export function detectPlatform(): DownloadPlatformId | "ios" | undefined {
+    if (typeof navigator === "undefined" || typeof window === "undefined") return undefined;
+    const ua = navigator.userAgent.toLowerCase();
+    const platform = navigator.platform.toLowerCase();
+    if (ua.includes("android")) return "android";
+    if (/iphone|ipad|ipod/.test(ua) || (platform === "macintel" && navigator.maxTouchPoints > 1)) return "ios";
+    if (platform.startsWith("win") || ua.includes("windows nt")) return "windows";
+    if (platform.includes("mac") || ua.includes("macintosh")) return "macos";
+    if (/linux|x11/.test(platform) || ua.includes("linux")) return "linux";
+    return undefined;
 }

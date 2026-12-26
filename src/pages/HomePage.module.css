@@ -15,12 +15,21 @@
 }
 
 .heroSlide {
-    text-align: center;
-    background: var(--surface-hero);
+    padding-block: clamp(36px, 5vw, 78px);
+    background: radial-gradient(ellipse at 74% 50%, var(--accent-chip-bg), transparent 49%), var(--bg-default);
+    border-bottom: 1px solid var(--border-default);
 }
 
-.highlightsSlide {
-    background: var(--surface-slide-1);
+.heroSlide .slideInner {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    align-items: center;
+    gap: 24px;
+}
+
+.heroCopy {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .dashboardSlide {
@@ -35,45 +44,35 @@
     background: var(--surface-slide-4);
 }
 
-.serverSlide {
-    background: var(--surface-slide-5);
-}
-
 .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 12px;
-    margin-bottom: var(--space-3);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 18px;
+    font: 600 .8rem/1.5 monospace;
+    letter-spacing: .1em;
     text-transform: uppercase;
-    color: var(--accent-soft-fg);
-    background: var(--accent-chip-bg);
-    border: 1px solid var(--accent-chip-border);
-    border-radius: 999px;
+    color: var(--accent-fg);
 }
 
 .title {
-    max-width: min(820px, 100%);
-    margin: 0 auto var(--space-3);
-    font-size: clamp(1.875rem, 3.5vw, 3rem);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
+    margin: 0 0 24px;
+    font-size: clamp(2.6rem, 5.7vw, 5rem);
+    font-weight: 700;
+    letter-spacing: -.05em;
+    line-height: 1.04;
+    text-wrap: balance;
 }
 
 .subtitle {
-    max-width: 700px;
-    margin: 0 auto;
+    max-width: 490px;
+    margin: 0;
     font-size: 1.125rem;
-    color: var(--text-muted);
-    line-height: 1.5;
+    color: var(--text-default);
+    line-height: 1.6;
 }
 
 .actions {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     gap: var(--space-3);
     flex-wrap: wrap;
     margin-top: var(--space-5);
@@ -82,6 +81,7 @@
 .primaryAction,
 .secondaryAction {
     display: inline-flex;
+    gap: 8px;
     align-items: center;
     justify-content: center;
     min-height: 48px;
@@ -96,8 +96,8 @@
 }
 
 .primaryAction {
-    color: var(--btn-solid-fg);
-    background: var(--btn-solid-bg);
+    color: white;
+    background: #1966db;
     border: 1px solid var(--btn-solid-border);
 }
 
@@ -109,8 +109,8 @@
 
 .primaryAction:hover {
     text-decoration: none;
-    color: var(--btn-solid-fg);
-    background: var(--btn-solid-bg-hover);
+    color: white;
+    background: #1255bb;
     border-color: var(--btn-solid-border-hover);
 }
 
@@ -119,29 +119,6 @@
     color: var(--text-strong);
     background: var(--surface-active);
     border-color: var(--surface-border-strong);
-}
-
-.highlights {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-3);
-}
-
-.highlightCard {
-    padding: var(--space-4);
-    background: var(--surface-card-alt);
-    border: 1px solid var(--border-muted);
-    border-radius: 22px;
-}
-
-.highlightTitle {
-    margin-bottom: var(--space-2);
-    font-size: 1.125rem;
-}
-
-.highlightText {
-    margin: 0;
-    color: var(--text-muted);
 }
 
 .dashboardHeader {
@@ -159,6 +136,7 @@
 
 .dashboardDemoLink {
     display: inline-flex;
+    gap: 8px;
     align-items: center;
     justify-content: center;
     min-height: 44px;
@@ -189,40 +167,6 @@
     color: var(--text-muted);
 }
 
-.screenshotGrid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-3);
-}
-
-.screenshotCard {
-    margin: 0;
-    overflow: hidden;
-    background: var(--surface-card-repo);
-    border: 1px solid var(--border-muted);
-    border-radius: 18px;
-}
-
-.screenshotImage {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-bottom: 1px solid var(--border-image);
-}
-
-.screenshotCaption {
-    padding: var(--space-3);
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: var(--text-muted);
-    text-align: center;
-}
-
-.overviewLead,
-.repositoriesHeader {
-    margin-bottom: var(--space-4);
-}
-
 .sectionLabel {
     display: inline-block;
     margin-bottom: 10px;
@@ -239,138 +183,35 @@
     line-height: 1.15;
 }
 
-.content {
-    line-height: 1.6;
-    overflow-wrap: break-word;
-}
-
-.content a {
-    overflow-wrap: anywhere;
-}
-
-.content p:last-child {
-    margin-bottom: 0;
-}
-
-.repoGrid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-3);
-}
-
-.serverGrid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3);
-}
-
-.repoCard {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: var(--space-4);
-    min-height: 220px;
-    padding: var(--space-4);
-    background: var(--surface-card-repo);
-    border: 1px solid var(--border-muted);
-    border-radius: 22px;
-}
-
-.repoName {
-    margin-bottom: var(--space-2);
-    font-size: 1.125rem;
-}
-
-.repoDescription {
-    margin: 0;
-    color: var(--text-muted);
-}
-
-.repoLink {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: fit-content;
-    min-height: 42px;
-    padding: 0 16px;
-    color: var(--text-default);
-    background: var(--surface-subtle);
-    border: 1px solid var(--border-default);
-    border-radius: 999px;
-    text-decoration: none;
-}
-
-.repoLink:hover {
-    color: var(--text-strong);
-    border-color: var(--accent-btn-border);
-    background: var(--link-accent-hover-bg);
-    text-decoration: none;
-}
-
-.serverFeature {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-4);
-    min-height: 220px;
-    padding: var(--space-4);
-    background: var(--surface-card-repo);
-    border: 1px solid var(--border-muted);
-    border-radius: 22px;
-}
-
-.serverFeatureContent {
-    max-width: 760px;
-}
-
-.serverFeatureTitle {
-    margin-bottom: var(--space-2);
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
-}
-
-.serverFeatureText {
-    margin: 0;
-    font-size: 1.0625rem;
-    line-height: 1.7;
-    color: var(--text-muted);
-}
-
-.serverFeatureLink {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 18px;
-    color: var(--text-default);
-    background: var(--surface-subtle);
-    border: 1px solid var(--surface-border);
-    border-radius: 10px;
-    text-decoration: none;
-}
-
-.serverFeatureLink:hover {
-    color: var(--text-strong);
-    background: var(--surface-active);
-    border-color: var(--surface-border-strong);
-    text-decoration: none;
-}
-
 @media (max-width: 900px) {
-    .highlights,
-    .repoGrid,
-    .screenshotGrid,
-    .serverGrid {
-        grid-template-columns: 1fr;
+    .heroSlide .slideInner {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
     }
 
-    .serverFeature {
-        min-height: auto;
+    .subtitle {
+        margin-inline: auto;
     }
+
+    .actions {
+        justify-content: center;
+    }
+
+
 }
 
 @media (max-width: 640px) {
+    .heroSlide {
+        padding: 32px 18px 12px;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
     .actions {
+        margin-top: 20px;
+        gap: 10px;
         flex-direction: column;
     }
 
@@ -378,4 +219,291 @@
     .secondaryAction {
         width: 100%;
     }
+}
+
+.platforms, .finish {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.platforms {
+    padding: 18px 16px;
+    background: var(--bg-muted);
+    border-bottom: 1px solid var(--border-default);
+    gap: 6px clamp(8px, 3vw, 48px);
+}
+
+.platforms a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 6px;
+    color: var(--text-default);
+    font-weight: 600;
+}
+
+.platforms svg {
+    font-size: 24px;
+}
+
+.platforms small {
+    color: var(--accent-soft-fg);
+    font-size: .8rem;
+    font-weight: 500;
+}
+
+.platforms a:hover, .repoCard:hover {
+    color: var(--accent-fg);
+    text-decoration: none;
+}
+
+.diagram button {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-default);
+    color: var(--text-default);
+    padding: 10px 18px;
+    min-height: 44px;
+    border-radius: 10px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    transition: background .2s, border-color .2s;
+}
+
+.diagram button:hover {
+    background: var(--surface-hover-strong);
+}
+
+.diagram button[aria-pressed=true] {
+    background: var(--accent-btn-bg);
+    color: var(--accent-soft-fg);
+    border-color: var(--accent-fg);
+}
+
+.demo, .overviewSlide { text-align: center; }
+
+.diagram {
+    --connector: clamp(24px, 4vw, 56px);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--connector);
+    margin: 36px auto 0;
+}
+
+.diagram button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 10px;
+    border-radius: 16px;
+    background: var(--surface-card-repo);
+    color: var(--text-strong);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.diagram button:is(:hover, :focus-visible) {
+    border-color: var(--accent-fg);
+}
+
+.diagram button[aria-pressed=true] {
+    box-shadow: inset 0 0 0 1px var(--accent-fg), 0 6px 24px var(--accent-chip-bg);
+}
+
+.stackArt {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 84px;
+    color: var(--accent-fg);
+    background: radial-gradient(circle, var(--accent-chip-bg) 39px, transparent 40px);
+    position: relative;
+}
+
+.stackArt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(var(--accent-btn-border-hover) 1px, transparent 1.2px) center / 10px 10px;
+    mask-image: radial-gradient(ellipse 52px 100% at center, transparent 65%, black 90%, black 130%, transparent 200%);
+}
+
+.diagram button[aria-pressed=true] .stackArt {
+    color: white;
+    background: radial-gradient(circle, #1966db 39px, transparent 40px);
+}
+
+.diagram button + button::before {
+    content: "";
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    width: calc(var(--connector) + 2px);
+    height: 10px;
+    transform: translateY(-50%);
+    background:
+        radial-gradient(circle, var(--accent-fg) 3px, transparent 4px) center no-repeat,
+        linear-gradient(var(--accent-btn-border-hover), var(--accent-btn-border-hover)) center / 100% 2px no-repeat;
+    pointer-events: none;
+}
+
+.stackFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-top: 24px;
+    padding: 22px 26px;
+    background: var(--accent-chip-bg);
+    border-radius: 16px;
+    text-align: left;
+}
+
+.stackFooter a { flex-shrink: 0; }
+
+.detail {
+    margin: 0;
+    max-width: 720px;
+    line-height: 1.55;
+    color: var(--text-default);
+}
+
+.repoGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 32px;
+}
+
+.repoCard {
+    flex: 1 1 30%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(18px, 2vw, 26px);
+    gap: 16px;
+    overflow-wrap: anywhere;
+    color: var(--text-strong);
+    background: var(--surface-card-repo);
+    border: 1px solid var(--border-default);
+    border-radius: 16px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.repoCard:is(:hover, :focus-visible) {
+    border-color: var(--accent-fg);
+    box-shadow: 0 6px 24px var(--accent-chip-bg);
+    color: var(--accent-fg);
+}
+
+.repoHeading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.repoHeading strong {
+    font-size: 1.125rem;
+    line-height: 1.3;
+    flex: 1;
+}
+
+.repoHeading > svg { color: var(--text-muted); }
+.repoCard:is(:hover, :focus-visible) .repoHeading > svg { color: inherit; }
+
+.repoIcon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: var(--accent-fg);
+    background: var(--accent-chip-bg);
+}
+
+.repoIcon svg { width: 24px; height: 24px; }
+
+.repoDescription {
+    color: var(--text-default);
+    font-size: .95rem;
+    line-height: 1.55;
+}
+
+.repoCard small {
+    margin-top: auto;
+    min-height: 36px;
+    border-top: 1px solid var(--border-muted);
+    padding-top: 14px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    color: var(--text-muted);
+    font-size: .8125rem;
+}
+
+
+.repoCard small span { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.repoCard small svg { width: 16px; height: 16px; }
+.repoCard small span:first-child:not(:only-child) svg {
+    fill: #f5bc42;
+    stroke: #b97c08;
+    stroke-width: 1.5;
+}
+
+@media (max-width: 960px) {
+    .repoCard { flex-basis: 45%; }
+}
+
+@media (max-width: 680px) {
+    .repoCard { flex-basis: 100%; }
+    .repoGrid { gap: 12px; margin-top: 22px; }
+}
+
+.finish {
+    margin-top: 68px;
+    padding-top: 52px;
+    border-top: 1px solid var(--border-default);
+    justify-content: space-between;
+}
+
+@media (max-width: 760px) {
+    .diagram {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 24px;
+    }
+    .diagram button { padding: 12px 6px; gap: 8px; font-size: .9rem; }
+    .diagram button + button::before { display: none; }
+    .stackArt { height: 66px; }
+    .stackArt svg { width: 48px; }
+    .diagram button .stackArt {
+        background: var(--accent-chip-bg);
+        width: 66px;
+        border-radius: 50%;
+    }
+    .diagram button[aria-pressed=true] .stackArt { background: #1966db; }
+    .stackArt::before { display: none; }
+    .stackFooter { flex-direction: column; text-align: center; padding: 18px; gap: 16px; margin-top: 12px; }
+    .finish { text-align: center; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .dashboardHeader, .diagram, .repoCard {
+            animation: reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 45%;
+        }
+    }
+}
+
+@keyframes reveal {
+    from { opacity: .4; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
 }

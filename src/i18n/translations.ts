@@ -57,6 +57,10 @@ export type Translation = {
         privacyLink: string;
     };
     home: {
+        views: [string, string, string];
+        architecture: string;
+        details: [string, string, string, string];
+        updated: string;
         eyebrow: string;
         title: string;
         subtitle: string;
@@ -71,6 +75,7 @@ export type Translation = {
         clientsTitle: string;
         serverLabel: string;
         serverTitle: string;
+        openSource: string;
         openRepository: string;
         clientRepos: Repo[];
         serverRepos: Repo[];
@@ -100,7 +105,11 @@ export type Translation = {
         webDashboard: string;
         webDashboardParagraph: string;
         featuresTitle: string;
-        features: Array<{ title: string; description: string }>;
+        groups: { access: string; monitoring: string; automation: string };
+        features: Record<
+            "protocols" | "users" | "api" | "telegram" | "geo" | "auth" | "notifications" | "quotas" | "maps",
+            { title: string; description: string }
+        >;
         sourceCode: string;
         repos: Repo[];
         infrastructureTitle: string;
@@ -180,7 +189,7 @@ export type Translation = {
     };
 };
 
-const commonRepos = {
+export const commonRepos = {
     windows: "https://github.com/IMKolganov/DataGateWin",
     windowsReleases: "https://github.com/IMKolganov/DataGateWin/releases/latest",
     android: "https://github.com/IMKolganov/DataGateAndroid",
@@ -235,12 +244,16 @@ export const translations: Record<Language, Translation> = {
             privacyLink: "Политике конфиденциальности",
         },
         home: {
+            views: ["Обзор", "Настройки", "Карта трафика"],
+            architecture: "Как работает DataGate",
+            details: ["Приложение подключается к выбранному VPN-серверу по OpenVPN или Xray.", "VPN-сервер принимает соединения и передаёт трафик. Сервер можно развернуть самостоятельно.", "В панели Monitor вы управляете доступом, сертификатами и квотами. Через REST API эти действия можно автоматизировать.", "Через Telegram-бота можно получить конфигурацию VPN и управлять своими файлами."],
+            updated: "Обновлено",
             eyebrow: "Open-source VPN-платформа",
-            title: "DataGate — клиенты, сервер и панель управления в одной открытой экосистеме.",
-            subtitle: "OpenVPN и Xray, desktop- и mobile-приложения, REST API и web-dashboard для команд, которым нужен полный контроль над VPN.",
+            title: "Ваш VPN на ваших условиях",
+            subtitle: "Подключайтесь через приложение DataGate или разверните свой сервер. Управляйте OpenVPN и Xray из одной панели.",
             downloadClients: "Скачать клиенты",
             downloadFor: "Скачать для",
-            exploreServer: "Серверный стек",
+            exploreServer: "Свой сервер",
             highlights: [
                 {
                     title: "Открытый код",
@@ -264,9 +277,10 @@ export const translations: Record<Language, Translation> = {
                 "Проект рассчитан на разработчиков и команды, которым нужен полный контроль над VPN-инфраструктурой без закрытых решений.",
             ],
             clientsLabel: "Клиенты",
-            clientsTitle: "Desktop и mobile приложения",
+            clientsTitle: "Приложения для компьютера и телефона",
             serverLabel: "Серверный стек",
             serverTitle: "Панель управления и инфраструктура",
+            openSource: "Открытый код",
             openRepository: "Открыть репозиторий",
             clientRepos: [
                 {
@@ -293,11 +307,11 @@ export const translations: Record<Language, Translation> = {
             serverRepos: [
                 {
                     name: "DataGate Monitor",
-                    description: "Backend, REST API и web-dashboard: OpenVPN, Xray, пользователи, квоты, карты трафика и Telegram-бот.",
+                    description: "Панель управления и REST API: OpenVPN, Xray, пользователи, квоты, карты трафика и Telegram-бот.",
                     href: commonRepos.server,
                 },
                 {
-                    name: "DataGateOpenVpnManager",
+                    name: "DataGate OpenVPN Manager",
                     description: "Docker-образ OpenVPN sidecar с .NET management API, Easy-RSA и интеграцией с DataGate Monitor.",
                     href: commonRepos.openVpnManager,
                 },
@@ -305,9 +319,9 @@ export const translations: Record<Language, Translation> = {
             dashboard: {
                 label: "DataGate Monitor",
                 title: "Панель управления VPN-инфраструктурой",
-                subtitle: "OpenVPN и Xray в одном dashboard: подключённые пользователи, трафик, API, Telegram-бот, GeoLite, 2FA для админов, квоты, уведомления и email-рассылка.",
-                tryDemo: "Открыть демо dashboard",
-                tryDemoNote: "На публичном demo доступны не все функции: настройки и часть разделов открыты только администратору. Чтобы протестировать dashboard полностью, установите DataGate Monitor на свой сервер.",
+                subtitle: "Следите за трафиком, управляйте подключениями и задавайте квоты для пользователей OpenVPN и Xray.",
+                tryDemo: "Открыть демоверсию",
+                tryDemoNote: "В демоверсии настройки и часть разделов доступны только администратору.",
                 screenshots: [
                     {
                         alt: "DataGate Monitor — обзор серверов, сессий и трафика",
@@ -326,103 +340,76 @@ export const translations: Record<Language, Translation> = {
         },
         download: {
             eyebrow: "Загрузки",
-            title: "Выберите клиент DataGate",
-            subtitle: "Официальные desktop и mobile сборки с прямыми ссылками на репозитории и страницы релизов.",
-            desktop: "Desktop",
-            mobile: "Mobile",
+            title: "Скачать DataGate",
+            subtitle: "Выберите приложение для своего устройства. Для iPhone и iPad доступны настройки Xray.",
+            desktop: "Компьютеры",
+            mobile: "Телефоны",
             comingSoon: "Скоро",
             items: [
-                { id: "windows", name: "Windows", description: "Desktop client для Windows 10/11", href: commonRepos.windowsReleases, label: "Скачать" },
-                { id: "linux", name: "Linux", description: "Desktop client для Linux", href: commonRepos.linuxReleases, label: "Скачать" },
-                { id: "macos", name: "macOS (Apple Silicon)", description: "Desktop client для Mac на Apple Silicon (M1 и новее)", href: commonRepos.macosReleases, label: "Скачать" },
+                { id: "windows", name: "Windows", description: "Приложение для Windows 10/11", href: commonRepos.windowsReleases, label: "Скачать" },
+                { id: "linux", name: "Linux", description: "Приложение для Linux", href: commonRepos.linuxReleases, label: "Скачать" },
+                { id: "macos", name: "macOS (Apple Silicon)", description: "Приложение для Mac на Apple Silicon (M1 и новее)", href: commonRepos.macosReleases, label: "Скачать" },
                 { id: "android", name: "Android", description: "Мобильное приложение — APK и релизы GitHub", href: commonRepos.androidReleases, label: "Скачать" },
                 {
                     id: "ios",
                     name: "iOS",
-                    description:
-                        "На текущий момент я не могу опубликовать приложение DataGate. Владельцам iPhone просьба использовать XRay-клиенты, доступные в App Store. Для получения доступа пройдите по ссылке.",
+                    description: "Установите Xray-клиент из App Store и получите настройки подключения.",
                     href: "https://dash.datagateapp.com/xray/",
-                    label: "Перейти по ссылке",
+                    label: "Получить доступ через Xray",
                 },
             ],
         },
         server: {
-            title: "Серверные решения",
-            subtitle: "OpenVPN, Xray, REST API и web-dashboard для полного контроля над VPN-инфраструктурой",
-            tryDashboard: "Попробовать dashboard",
-            tryDashboardNote: "На публичном demo доступны не все функции: настройки и часть разделов открыты только администратору. Чтобы протестировать dashboard полностью, установите DataGate Monitor на свой сервер.",
+            title: "Свой VPN-сервер",
+            subtitle: "Управляйте серверами OpenVPN и Xray из одной панели или через REST API.",
+            tryDashboard: "Открыть демоверсию",
+            tryDashboardNote: "Настройки и часть разделов доступны только администраторам.",
             webDashboard: "DataGate Monitor",
-            webDashboardParagraph: "DataGate Monitor — web-панель и backend для управления VPN-инфраструктурой. Поддерживаются OpenVPN и Xray: можно видеть подключённых пользователей, сессии и трафик, управлять серверами и сертификатами. Панель работает через REST API и интегрируется с Telegram-ботом. Познакомиться и протестировать можно на живом demo.",
-            featuresTitle: "Возможности серверной части",
-            features: [
-                {
-                    title: "OpenVPN и Xray",
-                    description: "Единая панель для двух VPN-стеков: управление серверами, пользователями и конфигурацией.",
-                },
-                {
-                    title: "Подключённые пользователи",
-                    description: "Мониторинг активных сессий, трафика IN/OUT и статуса серверов в реальном времени.",
-                },
-                {
-                    title: "REST API",
-                    description: "Программное управление серверами, пользователями, квотами и конфигурацией.",
-                },
-                {
-                    title: "Telegram-бот",
-                    description: "Уведомления и взаимодействие с инфраструктурой через Telegram.",
-                },
-                {
-                    title: "GeoLite DB",
-                    description: "Геолокация подключений и аналитика по регионам на базе GeoLite.",
-                },
-                {
-                    title: "2FA для админов",
-                    description: "Двухфакторная аутентификация для администраторов панели.",
-                },
-                {
-                    title: "Уведомления и email",
-                    description: "Настройка VPN-уведомлений и массовых email-рассылок пользователям.",
-                },
-                {
-                    title: "Квоты пользователей",
-                    description: "Тарифные планы и лимиты трафика для отдельных пользователей.",
-                },
-                {
-                    title: "Карты трафика",
-                    description: "Несколько интерактивных карт с анимацией потоков трафика в реальном времени.",
-                },
-            ],
+            webDashboardParagraph: "Проверьте, кто подключён и сколько трафика использует каждый клиент. Выдавайте сертификаты и меняйте лимиты прямо в панели.",
+            featuresTitle: "Возможности панели",
+            groups: { access: "Доступ и серверы", monitoring: "Мониторинг", automation: "Автоматизация" },
+            features: {
+                protocols: { title: "OpenVPN и Xray", description: "Настраивайте оба протокола и управляйте пользователями в одной панели." },
+                users: { title: "Активные подключения", description: "Проверяйте состояние серверов и объём входящего и исходящего трафика." },
+                api: { title: "REST API", description: "Автоматизируйте настройку серверов, выдачу доступа и изменение квот." },
+                telegram: { title: "Telegram-бот", description: "Получайте оповещения и выдавайте пользователям профили VPN через Telegram." },
+                geo: { title: "GeoLite DB", description: "Сравнивайте подключения по странам и регионам на основе данных GeoLite." },
+                auth: { title: "Защита входа", description: "Включайте двухфакторную аутентификацию для администраторов." },
+                notifications: { title: "Почта и уведомления", description: "Настраивайте оповещения о работе VPN и отправляйте письма группам пользователей." },
+                quotas: { title: "Квоты пользователей", description: "Назначайте тарифы и задавайте лимиты трафика для каждого пользователя." },
+                maps: { title: "Карты трафика", description: "Следите за потоками трафика на интерактивных картах в реальном времени." },
+            },
             sourceCode: "Исходный код",
             repos: [
                 {
-                    name: "DataGate Monitor (OpenVpnGateMonitor)",
-                    description: "Backend, REST API и web-dashboard — ядро серверной экосистемы DataGate.",
+                    name: "DataGate Monitor",
+                    description: "Веб-панель и REST API для управления пользователями, серверами и сертификатами.",
                     href: commonRepos.server,
                 },
                 {
-                    name: "DataGateOpenVpnManager",
-                    description: "Docker-образ с OpenVPN, Easy-RSA и .NET management API. Sidecar для DataGate Monitor.",
+                    name: "DataGate OpenVPN Manager",
+                    description: "Контейнер с OpenVPN и Easy-RSA. Подключается к Monitor через API на .NET.",
                     href: commonRepos.openVpnManager,
                 },
             ],
-            infrastructureTitle: "Инфраструктура",
+            infrastructureTitle: "Как устроен сервер",
             paragraphs: [
                 "DataGateOpenVpnManager — готовый Docker-контейнер с OpenVPN-сервером, Easy-RSA и management API. Контейнер инициализирует PKI, генерирует конфигурацию и работает вместе с backend DataGate Monitor.",
                 "Сервер можно разместить за proxy, например WSS (WebSocket Secure), чтобы обходить ограничения сети и добавить транспортный уровень защиты.",
-                "Вместе dashboard, API и OpenVPN sidecar дают полный контроль над VPN-инфраструктурой в современном API-driven формате.",
+                "Повседневные задачи можно выполнять в панели управления, а повторяющиеся операции автоматизировать через API.",
             ],
         },
         contacts: {
             title: "Контакты",
-            subtitle: "По вопросам и поддержке пишите нам:",
-            cardTitle: "Связаться напрямую",
-            cardText: "Если у вас вопрос по клиентам, серверной части или публикациям, можно написать через форму ниже.",
+            subtitle: "Есть вопрос о DataGate или нужна помощь с подключением? Напишите нам.",
+            cardTitle: "Написать письмо",
+            cardText: "Если не удаётся подключиться, укажите устройство, версию приложения и текст ошибки.",
             formName: "Ваше имя",
             formEmail: "Email",
             formMessage: "Сообщение",
-            formSubmit: "Открыть письмо",
-            formNote: "Форма не требует бэкенда: мы откроем ваш почтовый клиент с уже собранным письмом.",
-            emailLabel: "Основной email",
+            formSubmit: "Открыть черновик",
+            formNote: "Откроется черновик письма. Проверьте его и отправьте в почтовом приложении.",
+            emailLabel: "Почта для связи",
             subjectPrefix: "Сообщение с сайта DataGate",
         },
         about: {
@@ -575,12 +562,16 @@ export const translations: Record<Language, Translation> = {
             privacyLink: "Privacy Policy",
         },
         home: {
+            views: ["Overview", "Settings", "Traffic map"],
+            architecture: "How DataGate works",
+            details: ["The app connects to the selected VPN server using OpenVPN or Xray.", "The VPN server accepts connections and routes traffic. You can run it on your own infrastructure.", "Manage access, certificates and quotas in Monitor or automate these tasks through its REST API.", "Use the Telegram bot to get a VPN configuration and manage your files."],
+            updated: "Updated",
             eyebrow: "Open-source VPN platform",
-            title: "DataGate — clients, server, and management dashboard in one open ecosystem.",
-            subtitle: "OpenVPN and Xray, desktop and mobile apps, REST API, and a web dashboard for teams that need full VPN control.",
+            title: "Your VPN, on your terms",
+            subtitle: "Connect with the DataGate app or host your own server. Manage OpenVPN and Xray from one dashboard.",
             downloadClients: "Download clients",
             downloadFor: "Download for",
-            exploreServer: "Explore server stack",
+            exploreServer: "Host your own server",
             highlights: [
                 {
                     title: "Open source first",
@@ -607,6 +598,7 @@ export const translations: Record<Language, Translation> = {
             clientsTitle: "Desktop and mobile apps",
             serverLabel: "Server stack",
             serverTitle: "Management dashboard and infrastructure",
+            openSource: "Open source",
             openRepository: "Open repository",
             clientRepos: [
                 {
@@ -637,7 +629,7 @@ export const translations: Record<Language, Translation> = {
                     href: commonRepos.server,
                 },
                 {
-                    name: "DataGateOpenVpnManager",
+                    name: "DataGate OpenVPN Manager",
                     description: "OpenVPN Docker sidecar with .NET management API, Easy-RSA, and DataGate Monitor integration.",
                     href: commonRepos.openVpnManager,
                 },
@@ -666,8 +658,8 @@ export const translations: Record<Language, Translation> = {
         },
         download: {
             eyebrow: "Downloads",
-            title: "Choose your DataGate client",
-            subtitle: "Official desktop and mobile builds, with direct links to repositories and release pages.",
+            title: "Download DataGate",
+            subtitle: "Choose the app for your device. On iPhone or iPad, use an Xray client.",
             desktop: "Desktop",
             mobile: "Mobile",
             comingSoon: "Coming soon",
@@ -679,90 +671,63 @@ export const translations: Record<Language, Translation> = {
                 {
                     id: "ios",
                     name: "iOS",
-                    description:
-                        "At the moment I cannot publish the DataGate app. iPhone owners are asked to use XRay clients available in the App Store. To get access, follow the link.",
+                    description: "Install an Xray client from the App Store and get your connection settings.",
                     href: "https://dash.datagateapp.com/xray/",
-                    label: "Open XRay",
+                    label: "Get access via Xray",
                 },
             ],
         },
         server: {
-            title: "Server solutions",
-            subtitle: "OpenVPN, Xray, REST API, and a web dashboard for full VPN infrastructure control",
+            title: "Host your own VPN server",
+            subtitle: "Manage OpenVPN and Xray servers from one dashboard or through the REST API.",
             tryDashboard: "Try the dashboard",
-            tryDashboardNote: "The public demo does not include every feature: settings and some sections are admin-only. Deploy DataGate Monitor on your own server to try the full dashboard.",
+            tryDashboardNote: "Settings and some sections require administrator access.",
             webDashboard: "DataGate Monitor",
-            webDashboardParagraph: "DataGate Monitor is the web dashboard and backend for managing VPN infrastructure. It supports OpenVPN and Xray: view connected users, sessions, and traffic, manage servers and certificates. The panel works via REST API and integrates with a Telegram bot. You can explore and test it on the live demo.",
-            featuresTitle: "Server-side capabilities",
-            features: [
-                {
-                    title: "OpenVPN and Xray",
-                    description: "One dashboard for both VPN stacks: manage servers, users, and configuration.",
-                },
-                {
-                    title: "Connected users",
-                    description: "Monitor active sessions, IN/OUT traffic, and server status in real time.",
-                },
-                {
-                    title: "REST API",
-                    description: "Programmatic control of servers, users, quotas, and configuration.",
-                },
-                {
-                    title: "Telegram bot",
-                    description: "Notifications and infrastructure interaction via Telegram.",
-                },
-                {
-                    title: "GeoLite DB",
-                    description: "Connection geolocation and regional analytics powered by GeoLite.",
-                },
-                {
-                    title: "Admin 2FA",
-                    description: "Two-factor authentication for dashboard administrators.",
-                },
-                {
-                    title: "Notifications and email",
-                    description: "Configure VPN notifications and bulk email broadcasts to users.",
-                },
-                {
-                    title: "User quotas",
-                    description: "Traffic plans and limits for individual users.",
-                },
-                {
-                    title: "Traffic maps",
-                    description: "Multiple interactive maps with real-time animated traffic flows.",
-                },
-            ],
+            webDashboardParagraph: "See who is connected and how much traffic each client uses. Issue certificates and adjust user limits from the same dashboard.",
+            featuresTitle: "Dashboard features",
+            groups: { access: "Servers and access", monitoring: "Monitoring", automation: "Automation" },
+            features: {
+                protocols: { title: "OpenVPN and Xray", description: "Configure both protocols and manage their users in one place." },
+                users: { title: "Live sessions", description: "Check server status and see inbound and outbound traffic for active sessions." },
+                api: { title: "REST API", description: "Automate server configuration, user access and quotas." },
+                telegram: { title: "Telegram bot", description: "Send alerts and let users retrieve their VPN profiles in Telegram." },
+                geo: { title: "GeoLite DB", description: "Compare connections by country and region using GeoLite data." },
+                auth: { title: "Admin sign-in", description: "Protect dashboard accounts with two-factor authentication." },
+                notifications: { title: "Email and alerts", description: "Configure VPN alerts and send email updates to multiple users." },
+                quotas: { title: "User quotas", description: "Set traffic limits for individual users and assign plans." },
+                maps: { title: "Traffic maps", description: "Follow live traffic flows on interactive maps." },
+            },
             sourceCode: "Source code",
             repos: [
                 {
-                    name: "DataGate Monitor (OpenVpnGateMonitor)",
-                    description: "Backend, REST API, and web dashboard — the core of the DataGate server ecosystem.",
+                    name: "DataGate Monitor",
+                    description: "Run the web dashboard and REST API to manage users, servers and certificates.",
                     href: commonRepos.server,
                 },
                 {
-                    name: "DataGateOpenVpnManager",
-                    description: "Docker image with OpenVPN, Easy-RSA, and .NET management API. Sidecar for DataGate Monitor.",
+                    name: "DataGate OpenVPN Manager",
+                    description: "Deploy OpenVPN and Easy-RSA in Docker and connect them to Monitor through the .NET API.",
                     href: commonRepos.openVpnManager,
                 },
             ],
-            infrastructureTitle: "Infrastructure",
+            infrastructureTitle: "How the server works",
             paragraphs: [
                 "DataGateOpenVpnManager is a ready-to-run Docker container with an OpenVPN server, Easy-RSA, and management API. The container initializes PKI, generates configuration, and works alongside the DataGate Monitor backend.",
                 "The server can run behind a proxy such as WSS (WebSocket Secure) to bypass network restrictions and add a transport security layer.",
-                "Together, the dashboard, API, and OpenVPN sidecar give you full control over VPN infrastructure in a modern, API-driven setup.",
+                "Use the dashboard for individual changes and the REST API for recurring tasks.",
             ],
         },
         contacts: {
             title: "Contacts",
-            subtitle: "For questions and support, write to us:",
-            cardTitle: "Get in touch",
-            cardText: "If you have questions about the clients, server stack, or releases, use the form below.",
+            subtitle: "Have a question about DataGate or need help connecting? Get in touch.",
+            cardTitle: "Write a message",
+            cardText: "For connection issues, include your device, app version and any error message.",
             formName: "Your name",
             formEmail: "Email",
             formMessage: "Message",
             formSubmit: "Open email draft",
-            formNote: "No backend required: the form opens your mail client with a prepared draft.",
-            emailLabel: "Primary email",
+            formNote: "Review and send the draft in your email app.",
+            emailLabel: "Email us",
             subjectPrefix: "Message from DataGate website",
         },
         about: {
@@ -915,12 +880,16 @@ export const translations: Record<Language, Translation> = {
             privacyLink: "Politique de confidentialité",
         },
         home: {
+            views: ["Aperçu", "Réglages", "Carte du trafic"],
+            architecture: "Comment fonctionne DataGate",
+            details: ["L’application se connecte au serveur VPN choisi via OpenVPN ou Xray.", "Le serveur VPN accepte les connexions et achemine le trafic. Vous pouvez l’héberger vous-même.", "Gérez les accès, certificats et quotas dans Monitor ou automatisez ces tâches via son API REST.", "Le bot Telegram permet de récupérer une configuration VPN et de gérer vos fichiers."],
+            updated: "Mise à jour",
             eyebrow: "Plateforme VPN open source",
-            title: "DataGate — clients, serveur et tableau de bord dans un écosystème ouvert.",
-            subtitle: "OpenVPN et Xray, applications desktop et mobile, API REST et dashboard web pour les équipes qui veulent un contrôle total sur leur VPN.",
+            title: "Votre VPN, à vos conditions",
+            subtitle: "Connectez-vous avec DataGate ou hébergez votre propre serveur. Gérez OpenVPN et Xray depuis une seule interface.",
             downloadClients: "Télécharger les clients",
             downloadFor: "Télécharger pour",
-            exploreServer: "Découvrir la partie serveur",
+            exploreServer: "Héberger un serveur",
             highlights: [
                 {
                     title: "Open source d'abord",
@@ -947,6 +916,7 @@ export const translations: Record<Language, Translation> = {
             clientsTitle: "Applications desktop et mobile",
             serverLabel: "Pile serveur",
             serverTitle: "Tableau de bord et infrastructure",
+            openSource: "Code source ouvert",
             openRepository: "Ouvrir le dépôt",
             clientRepos: [
                 {
@@ -977,7 +947,7 @@ export const translations: Record<Language, Translation> = {
                     href: commonRepos.server,
                 },
                 {
-                    name: "DataGateOpenVpnManager",
+                    name: "DataGate OpenVPN Manager",
                     description: "Sidecar Docker OpenVPN avec API .NET, Easy-RSA et intégration DataGate Monitor.",
                     href: commonRepos.openVpnManager,
                 },
@@ -1006,8 +976,8 @@ export const translations: Record<Language, Translation> = {
         },
         download: {
             eyebrow: "Téléchargements",
-            title: "Choisissez votre client DataGate",
-            subtitle: "Builds desktop et mobile officiels avec liens directs vers les dépôts et les pages de publication.",
+            title: "Télécharger DataGate",
+            subtitle: "Choisissez l’application pour votre appareil. Sur iPhone et iPad, utilisez un client Xray.",
             desktop: "Desktop",
             mobile: "Mobile",
             comingSoon: "Bientôt disponible",
@@ -1019,46 +989,46 @@ export const translations: Record<Language, Translation> = {
                 {
                     id: "ios",
                     name: "iOS",
-                    description:
-                        "Pour le moment, je ne peux pas publier l'application DataGate. Les utilisateurs d'iPhone sont priés d'utiliser les clients XRay disponibles sur l'App Store. Pour obtenir l'accès, suivez le lien.",
+                    description: "Installez un client Xray depuis l’App Store et récupérez vos paramètres de connexion.",
                     href: "https://dash.datagateapp.com/xray/",
-                    label: "Ouvrir XRay",
+                    label: "Accéder via Xray",
                 },
             ],
         },
         server: {
-            title: "Solutions serveur",
-            subtitle: "OpenVPN, Xray, API REST et tableau de bord web pour un contrôle complet de l'infrastructure VPN",
+            title: "Hébergez votre serveur VPN",
+            subtitle: "Gérez vos serveurs OpenVPN et Xray depuis un seul tableau de bord ou via l’API REST.",
             tryDashboard: "Essayer le dashboard",
-            tryDashboardNote: "La démo publique n'inclut pas toutes les fonctionnalités : les paramètres et certaines sections sont réservés aux administrateurs. Déployez DataGate Monitor sur votre serveur pour tout tester.",
+            tryDashboardNote: "Les paramètres et certaines sections sont réservés aux administrateurs.",
             webDashboard: "DataGate Monitor",
-            webDashboardParagraph: "DataGate Monitor est le tableau de bord web et le backend pour gérer l'infrastructure VPN. Il prend en charge OpenVPN et Xray : utilisateurs connectés, sessions, trafic, serveurs et certificats. Le panneau fonctionne via API REST et s'intègre avec un bot Telegram. Explorez et testez-le sur la démo en ligne.",
-            featuresTitle: "Fonctionnalités côté serveur",
-            features: [
-                { title: "OpenVPN et Xray", description: "Un seul dashboard pour les deux piles VPN." },
-                { title: "Utilisateurs connectés", description: "Surveillance des sessions actives et du trafic en temps réel." },
-                { title: "API REST", description: "Contrôle programmatique des serveurs, utilisateurs et quotas." },
-                { title: "Bot Telegram", description: "Notifications et interaction via Telegram." },
-                { title: "GeoLite DB", description: "Géolocalisation des connexions et analyses régionales." },
-                { title: "2FA admin", description: "Authentification à deux facteurs pour les administrateurs." },
-                { title: "Notifications et email", description: "Configuration des alertes VPN et envois email en masse." },
-                { title: "Quotas utilisateurs", description: "Plans de trafic et limites par utilisateur." },
-                { title: "Cartes de trafic", description: "Cartes interactives avec flux de trafic animés en temps réel." },
-            ],
+            webDashboardParagraph: "Consultez les connexions et le trafic de chaque client. Gérez les certificats et les limites par utilisateur.",
+            featuresTitle: "Fonctions du tableau de bord",
+            groups: { access: "Serveurs et accès", monitoring: "Supervision", automation: "Automatisation" },
+            features: {
+                protocols: { title: "OpenVPN et Xray", description: "Un seul dashboard pour les deux piles VPN." },
+                users: { title: "Utilisateurs connectés", description: "Surveillance des sessions actives et du trafic en temps réel." },
+                api: { title: "API REST", description: "Contrôle programmatique des serveurs, utilisateurs et quotas." },
+                telegram: { title: "Bot Telegram", description: "Notifications et interaction via Telegram." },
+                geo: { title: "GeoLite DB", description: "Géolocalisation des connexions et analyses régionales." },
+                auth: { title: "2FA admin", description: "Authentification à deux facteurs pour les administrateurs." },
+                notifications: { title: "Notifications et email", description: "Configuration des alertes VPN et envois email en masse." },
+                quotas: { title: "Quotas utilisateurs", description: "Plans de trafic et limites par utilisateur." },
+                maps: { title: "Cartes de trafic", description: "Cartes interactives avec flux de trafic animés en temps réel." },
+            },
             sourceCode: "Code source",
             repos: [
                 {
-                    name: "DataGate Monitor (OpenVpnGateMonitor)",
+                    name: "DataGate Monitor",
                     description: "Backend, API REST et tableau de bord web — cœur de l'écosystème serveur DataGate.",
                     href: commonRepos.server,
                 },
                 {
-                    name: "DataGateOpenVpnManager",
+                    name: "DataGate OpenVPN Manager",
                     description: "Image Docker avec OpenVPN, Easy-RSA et API .NET. Sidecar pour DataGate Monitor.",
                     href: commonRepos.openVpnManager,
                 },
             ],
-            infrastructureTitle: "Infrastructure",
+            infrastructureTitle: "Fonctionnement du serveur",
             paragraphs: [
                 "DataGateOpenVpnManager est un conteneur Docker prêt à l'emploi avec serveur OpenVPN, Easy-RSA et API de gestion. Il initialise la PKI, génère la configuration et fonctionne avec le backend DataGate Monitor.",
                 "Le serveur peut fonctionner derrière un proxy WSS (WebSocket Secure) pour contourner les restrictions réseau.",
@@ -1067,15 +1037,15 @@ export const translations: Record<Language, Translation> = {
         },
         contacts: {
             title: "Contacts",
-            subtitle: "Pour toute question ou demande d'assistance, écrivez-nous :",
-            cardTitle: "Nous contacter",
-            cardText: "Si vous avez une question sur les clients, la partie serveur ou les publications, utilisez le formulaire ci-dessous.",
+            subtitle: "Une question sur DataGate ou un problème de connexion ? Écrivez-nous.",
+            cardTitle: "Écrire un message",
+            cardText: "En cas de problème de connexion, précisez votre appareil, la version de l’application et le message d’erreur.",
             formName: "Votre nom",
             formEmail: "Email",
             formMessage: "Message",
-            formSubmit: "Ouvrir le message",
-            formNote: "Aucun backend requis : le formulaire ouvre votre client mail avec un brouillon prêt.",
-            emailLabel: "Email principal",
+            formSubmit: "Ouvrir le brouillon",
+            formNote: "Vérifiez le brouillon et envoyez-le depuis votre messagerie.",
+            emailLabel: "Adresse e-mail",
             subjectPrefix: "Message depuis le site DataGate",
         },
         about: {
@@ -1228,12 +1198,16 @@ export const translations: Record<Language, Translation> = {
             privacyLink: "Datenschutzerklärung",
         },
         home: {
+            views: ["Übersicht", "Einstellungen", "Verkehrskarte"],
+            architecture: "So funktioniert DataGate",
+            details: ["Die App verbindet sich über OpenVPN oder Xray mit dem ausgewählten VPN-Server.", "Der VPN-Server nimmt Verbindungen an und leitet den Datenverkehr weiter. Sie können ihn selbst hosten.", "Verwalten Sie Zugänge, Zertifikate und Kontingente in Monitor oder automatisieren Sie diese Aufgaben über die REST-API.", "Mit dem Telegram-Bot können Sie eine VPN-Konfiguration abrufen und Ihre Dateien verwalten."],
+            updated: "Aktualisiert",
             eyebrow: "Open-Source-VPN-Plattform",
-            title: "DataGate — Clients, Server und Verwaltungs-Dashboard in einem offenen Ökosystem.",
-            subtitle: "OpenVPN und Xray, Desktop- und Mobile-Apps, REST-API und Web-Dashboard für Teams mit vollem VPN-Kontrollbedarf.",
+            title: "Ihr VPN, Ihre Regeln",
+            subtitle: "Verbinden Sie sich mit DataGate oder betreiben Sie Ihren eigenen Server. Verwalten Sie OpenVPN und Xray an einem Ort.",
             downloadClients: "Clients herunterladen",
             downloadFor: "Download für",
-            exploreServer: "Server-Stack ansehen",
+            exploreServer: "Server einrichten",
             highlights: [
                 {
                     title: "Open Source zuerst",
@@ -1260,6 +1234,7 @@ export const translations: Record<Language, Translation> = {
             clientsTitle: "Desktop- und Mobile-Apps",
             serverLabel: "Server-Stack",
             serverTitle: "Verwaltungs-Dashboard und Infrastruktur",
+            openSource: "Open Source",
             openRepository: "Repository öffnen",
             clientRepos: [
                 {
@@ -1290,7 +1265,7 @@ export const translations: Record<Language, Translation> = {
                     href: commonRepos.server,
                 },
                 {
-                    name: "DataGateOpenVpnManager",
+                    name: "DataGate OpenVPN Manager",
                     description: "OpenVPN-Docker-Sidecar mit .NET-API, Easy-RSA und DataGate-Monitor-Integration.",
                     href: commonRepos.openVpnManager,
                 },
@@ -1319,8 +1294,8 @@ export const translations: Record<Language, Translation> = {
         },
         download: {
             eyebrow: "Downloads",
-            title: "Wählen Sie Ihren DataGate-Client",
-            subtitle: "Offizielle Desktop- und Mobile-Builds mit direkten Links zu Repositories und Release-Seiten.",
+            title: "DataGate herunterladen",
+            subtitle: "Wählen Sie die passende App für Ihr Gerät. Auf iPhone und iPad nutzen Sie einen Xray-Client.",
             desktop: "Desktop",
             mobile: "Mobile",
             comingSoon: "Demnächst",
@@ -1332,46 +1307,46 @@ export const translations: Record<Language, Translation> = {
                 {
                     id: "ios",
                     name: "iOS",
-                    description:
-                        "Aktuell kann ich die DataGate-App nicht im App Store veröffentlichen. iPhone-Nutzer werden gebeten, XRay-Clients aus dem App Store zu verwenden. Für den Zugriff folgen Sie dem Link.",
+                    description: "Installieren Sie einen Xray-Client aus dem App Store und rufen Sie Ihre Zugangsdaten ab.",
                     href: "https://dash.datagateapp.com/xray/",
-                    label: "XRay öffnen",
+                    label: "Zugang über Xray erhalten",
                 },
             ],
         },
         server: {
-            title: "Serverlösungen",
-            subtitle: "OpenVPN, Xray, REST-API und Web-Dashboard für volle Kontrolle über die VPN-Infrastruktur",
+            title: "Eigenen VPN-Server betreiben",
+            subtitle: "Verwalten Sie OpenVPN- und Xray-Server über ein gemeinsames Dashboard oder die REST-API.",
             tryDashboard: "Dashboard testen",
-            tryDashboardNote: "In der öffentlichen Demo sind nicht alle Funktionen verfügbar: Einstellungen und einige Bereiche sind nur für Administratoren zugänglich. Installieren Sie DataGate Monitor auf Ihrem Server, um das volle Dashboard zu testen.",
+            tryDashboardNote: "Einstellungen und einige Bereiche sind nur für Administratoren zugänglich.",
             webDashboard: "DataGate Monitor",
-            webDashboardParagraph: "DataGate Monitor ist das Web-Dashboard und Backend zur Verwaltung der VPN-Infrastruktur. OpenVPN und Xray werden unterstützt: verbundene Benutzer, Sitzungen, Traffic, Server und Zertifikate. Das Panel arbeitet über REST-API und integriert einen Telegram-Bot. Erkunden und testen Sie es in der Live-Demo.",
-            featuresTitle: "Server-Funktionen",
-            features: [
-                { title: "OpenVPN und Xray", description: "Ein Dashboard für beide VPN-Stacks." },
-                { title: "Verbundene Benutzer", description: "Überwachung aktiver Sitzungen und Traffic in Echtzeit." },
-                { title: "REST-API", description: "Programmatische Steuerung von Servern, Benutzern und Quotas." },
-                { title: "Telegram-Bot", description: "Benachrichtigungen und Interaktion über Telegram." },
-                { title: "GeoLite DB", description: "Geolokalisierung und regionale Analysen." },
-                { title: "Admin-2FA", description: "Zwei-Faktor-Authentifizierung für Administratoren." },
-                { title: "Benachrichtigungen und E-Mail", description: "VPN-Alerts und Massen-E-Mail-Versand konfigurieren." },
-                { title: "Benutzer-Quotas", description: "Traffic-Pläne und Limits pro Benutzer." },
-                { title: "Traffic-Karten", description: "Interaktive Karten mit animierten Traffic-Flüssen in Echtzeit." },
-            ],
+            webDashboardParagraph: "Sehen Sie, wer verbunden ist und wie viel Datenvolumen jeder Client nutzt. Stellen Sie Zertifikate aus und passen Sie Limits an.",
+            featuresTitle: "Dashboard-Funktionen",
+            groups: { access: "Server und Zugriff", monitoring: "Überwachung", automation: "Automatisierung" },
+            features: {
+                protocols: { title: "OpenVPN und Xray", description: "Ein Dashboard für beide VPN-Stacks." },
+                users: { title: "Verbundene Benutzer", description: "Überwachung aktiver Sitzungen und Traffic in Echtzeit." },
+                api: { title: "REST-API", description: "Programmatische Steuerung von Servern, Benutzern und Quotas." },
+                telegram: { title: "Telegram-Bot", description: "Benachrichtigungen und Interaktion über Telegram." },
+                geo: { title: "GeoLite DB", description: "Geolokalisierung und regionale Analysen." },
+                auth: { title: "Admin-2FA", description: "Zwei-Faktor-Authentifizierung für Administratoren." },
+                notifications: { title: "Benachrichtigungen und E-Mail", description: "VPN-Alerts und Massen-E-Mail-Versand konfigurieren." },
+                quotas: { title: "Benutzer-Quotas", description: "Traffic-Pläne und Limits pro Benutzer." },
+                maps: { title: "Traffic-Karten", description: "Interaktive Karten mit animierten Traffic-Flüssen in Echtzeit." },
+            },
             sourceCode: "Quellcode",
             repos: [
                 {
-                    name: "DataGate Monitor (OpenVpnGateMonitor)",
+                    name: "DataGate Monitor",
                     description: "Backend, REST-API und Web-Dashboard — Kern der DataGate-Server-Ökosystem.",
                     href: commonRepos.server,
                 },
                 {
-                    name: "DataGateOpenVpnManager",
+                    name: "DataGate OpenVPN Manager",
                     description: "Docker-Image mit OpenVPN, Easy-RSA und .NET-API. Sidecar für DataGate Monitor.",
                     href: commonRepos.openVpnManager,
                 },
             ],
-            infrastructureTitle: "Infrastruktur",
+            infrastructureTitle: "So funktioniert der Server",
             paragraphs: [
                 "DataGateOpenVpnManager ist ein einsatzbereiter Docker-Container mit OpenVPN-Server, Easy-RSA und Management-API. Er initialisiert PKI, erzeugt Konfiguration und arbeitet mit dem DataGate-Monitor-Backend zusammen.",
                 "Der Server kann hinter einem WSS-Proxy (WebSocket Secure) betrieben werden, um Netzwerkbeschränkungen zu umgehen.",
@@ -1380,15 +1355,15 @@ export const translations: Record<Language, Translation> = {
         },
         contacts: {
             title: "Kontakt",
-            subtitle: "Für Fragen und Support schreiben Sie uns:",
-            cardTitle: "Direkt kontaktieren",
-            cardText: "Wenn Sie Fragen zu Clients, Server-Stack oder Releases haben, nutzen Sie das Formular unten.",
+            subtitle: "Fragen zu DataGate oder Probleme mit der Verbindung? Schreiben Sie uns.",
+            cardTitle: "Nachricht verfassen",
+            cardText: "Bei Verbindungsproblemen helfen uns Angaben zu Ihrem Gerät, der App-Version und der Fehlermeldung.",
             formName: "Ihr Name",
             formEmail: "E-Mail",
             formMessage: "Nachricht",
             formSubmit: "E-Mail-Entwurf öffnen",
-            formNote: "Kein Backend nötig: Das Formular öffnet Ihren Mail-Client mit vorbereitetem Entwurf.",
-            emailLabel: "Hauptadresse",
+            formNote: "Prüfen und senden Sie den Entwurf in Ihrem E-Mail-Programm.",
+            emailLabel: "E-Mail-Adresse",
             subjectPrefix: "Nachricht von der DataGate-Website",
         },
         about: {
@@ -1541,12 +1516,16 @@ export const translations: Record<Language, Translation> = {
             privacyLink: "Πολιτική απορρήτου",
         },
         home: {
+            views: ["Επισκόπηση", "Ρυθμίσεις", "Χάρτης κίνησης"],
+            architecture: "Πώς λειτουργεί το DataGate",
+            details: ["Η εφαρμογή συνδέεται στον επιλεγμένο διακομιστή VPN μέσω OpenVPN ή Xray.", "Ο διακομιστής VPN δέχεται συνδέσεις και προωθεί την κίνηση. Μπορείτε να τον φιλοξενήσετε στη δική σας υποδομή.", "Διαχειριστείτε την πρόσβαση, τα πιστοποιητικά και τα όρια μέσω του Monitor ή αυτοματοποιήστε τις εργασίες μέσω του REST API.", "Με το bot του Telegram μπορείτε να λάβετε ρυθμίσεις VPN και να διαχειριστείτε τα αρχεία σας."],
+            updated: "Ενημέρωση",
             eyebrow: "Open-source VPN πλατφόρμα",
-            title: "DataGate — clients, server και dashboard διαχείρισης σε ένα ανοιχτό οικοσύστημα.",
-            subtitle: "OpenVPN και Xray, desktop και mobile εφαρμογές, REST API και web dashboard για ομάδες που θέλουν πλήρη έλεγχο του VPN.",
+            title: "Το VPN με τους δικούς σας όρους",
+            subtitle: "Συνδεθείτε με το DataGate ή στήστε τον δικό σας διακομιστή. Διαχειριστείτε OpenVPN και Xray από έναν πίνακα.",
             downloadClients: "Λήψη clients",
             downloadFor: "Λήψη για",
-            exploreServer: "Προβολή server stack",
+            exploreServer: "Δικός σας διακομιστής",
             highlights: [
                 {
                     title: "Open source πρώτα",
@@ -1573,6 +1552,7 @@ export const translations: Record<Language, Translation> = {
             clientsTitle: "Desktop και mobile εφαρμογές",
             serverLabel: "Server stack",
             serverTitle: "Dashboard διαχείρισης και υποδομή",
+            openSource: "Ανοιχτός κώδικας",
             openRepository: "Άνοιγμα repository",
             clientRepos: [
                 {
@@ -1603,7 +1583,7 @@ export const translations: Record<Language, Translation> = {
                     href: commonRepos.server,
                 },
                 {
-                    name: "DataGateOpenVpnManager",
+                    name: "DataGate OpenVPN Manager",
                     description: "OpenVPN Docker sidecar με .NET API, Easy-RSA και ενσωμάτωση DataGate Monitor.",
                     href: commonRepos.openVpnManager,
                 },
@@ -1632,8 +1612,8 @@ export const translations: Record<Language, Translation> = {
         },
         download: {
             eyebrow: "Λήψεις",
-            title: "Επιλέξτε τον DataGate client σας",
-            subtitle: "Επίσημα desktop και mobile builds με απευθείας συνδέσμους σε repositories και release pages.",
+            title: "Λήψη του DataGate",
+            subtitle: "Επιλέξτε την εφαρμογή για τη συσκευή σας. Σε iPhone και iPad χρησιμοποιήστε μια εφαρμογή Xray.",
             desktop: "Desktop",
             mobile: "Mobile",
             comingSoon: "Σύντομα",
@@ -1645,46 +1625,46 @@ export const translations: Record<Language, Translation> = {
                 {
                     id: "ios",
                     name: "iOS",
-                    description:
-                        "Προς το παρόν δεν μπορώ να δημοσιεύσω την εφαρμογή DataGate στο App Store. Οι χρήστες iPhone παρακαλούνται να χρησιμοποιούν XRay clients που είναι διαθέσιμοι στο App Store. Για πρόσβαση, ακολουθήστε τον σύνδεσμο.",
+                    description: "Εγκαταστήστε μια εφαρμογή Xray από το App Store και λάβετε τις ρυθμίσεις σύνδεσης.",
                     href: "https://dash.datagateapp.com/xray/",
-                    label: "Άνοιγμα XRay",
+                    label: "Αποκτήστε πρόσβαση μέσω Xray",
                 },
             ],
         },
         server: {
-            title: "Server λύσεις",
-            subtitle: "OpenVPN, Xray, REST API και web dashboard για πλήρη έλεγχο VPN υποδομής",
+            title: "Δικός σας διακομιστής VPN",
+            subtitle: "Διαχειριστείτε τους διακομιστές OpenVPN και Xray από έναν πίνακα ελέγχου ή μέσω του REST API.",
             tryDashboard: "Δοκιμή dashboard",
-            tryDashboardNote: "Το public demo δεν περιλαμβάνει όλες τις λειτουργίες: ρυθμίσεις και ορισμένα τμήματα είναι διαθέσιμα μόνο σε admins. Εγκαταστήστε το DataGate Monitor στον δικό σας server για πλήρη δοκιμή.",
+            tryDashboardNote: "Οι ρυθμίσεις και ορισμένες ενότητες είναι διαθέσιμες μόνο στους διαχειριστές.",
             webDashboard: "DataGate Monitor",
-            webDashboardParagraph: "Το DataGate Monitor είναι το web dashboard και backend για διαχείριση VPN υποδομής. Υποστηρίζει OpenVPN και Xray: συνδεδεμένοι χρήστες, sessions, traffic, servers και πιστοποιητικά. Το panel λειτουργεί μέσω REST API και ενσωματώνει Telegram bot. Μπορείτε να το δοκιμάσετε στο live demo.",
-            featuresTitle: "Δυνατότητες server",
-            features: [
-                { title: "OpenVPN και Xray", description: "Ένα dashboard για και τα δύο VPN stacks." },
-                { title: "Συνδεδεμένοι χρήστες", description: "Παρακολούθηση ενεργών sessions και traffic σε πραγματικό χρόνο." },
-                { title: "REST API", description: "Προγραμματιστικός έλεγχος servers, χρηστών και quotas." },
-                { title: "Telegram bot", description: "Ειδοποιήσεις και αλληλεπίδραση μέσω Telegram." },
-                { title: "GeoLite DB", description: "Γεωεντοπισμός συνδέσεων και περιφερειακή ανάλυση." },
-                { title: "Admin 2FA", description: "Two-factor authentication για διαχειριστές." },
-                { title: "Ειδοποιήσεις και email", description: "Ρύθμιση VPN alerts και μαζικών email." },
-                { title: "Quotas χρηστών", description: "Πλάνα traffic και όρια ανά χρήστη." },
-                { title: "Χάρτες traffic", description: "Διαδραστικοί χάρτες με animation ροών σε πραγματικό χρόνο." },
-            ],
+            webDashboardParagraph: "Δείτε ποιοι είναι συνδεδεμένοι και πόσα δεδομένα χρησιμοποιούν. Εκδώστε πιστοποιητικά και ορίστε όρια ανά χρήστη.",
+            featuresTitle: "Λειτουργίες του πίνακα",
+            groups: { access: "Διακομιστές και πρόσβαση", monitoring: "Παρακολούθηση", automation: "Αυτοματισμοί" },
+            features: {
+                protocols: { title: "OpenVPN και Xray", description: "Ένα dashboard για και τα δύο VPN stacks." },
+                users: { title: "Συνδεδεμένοι χρήστες", description: "Παρακολούθηση ενεργών sessions και traffic σε πραγματικό χρόνο." },
+                api: { title: "REST API", description: "Προγραμματιστικός έλεγχος servers, χρηστών και quotas." },
+                telegram: { title: "Telegram bot", description: "Ειδοποιήσεις και αλληλεπίδραση μέσω Telegram." },
+                geo: { title: "GeoLite DB", description: "Γεωεντοπισμός συνδέσεων και περιφερειακή ανάλυση." },
+                auth: { title: "Admin 2FA", description: "Two-factor authentication για διαχειριστές." },
+                notifications: { title: "Ειδοποιήσεις και email", description: "Ρύθμιση VPN alerts και μαζικών email." },
+                quotas: { title: "Quotas χρηστών", description: "Πλάνα traffic και όρια ανά χρήστη." },
+                maps: { title: "Χάρτες traffic", description: "Διαδραστικοί χάρτες με animation ροών σε πραγματικό χρόνο." },
+            },
             sourceCode: "Πηγαίος κώδικας",
             repos: [
                 {
-                    name: "DataGate Monitor (OpenVpnGateMonitor)",
+                    name: "DataGate Monitor",
                     description: "Backend, REST API και web dashboard — πυρήνας του server οικοσυστήματος DataGate.",
                     href: commonRepos.server,
                 },
                 {
-                    name: "DataGateOpenVpnManager",
+                    name: "DataGate OpenVPN Manager",
                     description: "Docker image με OpenVPN, Easy-RSA και .NET API. Sidecar για DataGate Monitor.",
                     href: commonRepos.openVpnManager,
                 },
             ],
-            infrastructureTitle: "Υποδομή",
+            infrastructureTitle: "Πώς λειτουργεί ο διακομιστής",
             paragraphs: [
                 "Το DataGateOpenVpnManager είναι έτοιμο Docker container με OpenVPN server, Easy-RSA και management API. Αρχικοποιεί PKI, δημιουργεί configuration και λειτουργεί με το backend του DataGate Monitor.",
                 "Ο server μπορεί να τρέχει πίσω από WSS proxy (WebSocket Secure) για παράκαμψη περιορισμών δικτύου.",
@@ -1693,15 +1673,15 @@ export const translations: Record<Language, Translation> = {
         },
         contacts: {
             title: "Επικοινωνία",
-            subtitle: "Για ερωτήσεις και υποστήριξη, γράψτε μας:",
-            cardTitle: "Άμεση επικοινωνία",
-            cardText: "Αν έχετε ερώτηση για τους clients, το server stack ή τα releases, χρησιμοποιήστε τη φόρμα παρακάτω.",
+            subtitle: "Έχετε ερωτήσεις για το DataGate ή χρειάζεστε βοήθεια με τη σύνδεση; Γράψτε μας.",
+            cardTitle: "Νέο μήνυμα",
+            cardText: "Για προβλήματα σύνδεσης, αναφέρετε τη συσκευή σας, την έκδοση της εφαρμογής και το μήνυμα σφάλματος.",
             formName: "Το όνομά σας",
             formEmail: "Email",
             formMessage: "Μήνυμα",
-            formSubmit: "Άνοιγμα email",
-            formNote: "Δεν χρειάζεται backend: η φόρμα ανοίγει τον mail client σας με έτοιμο draft.",
-            emailLabel: "Κύριο email",
+            formSubmit: "Άνοιγμα προσχεδίου",
+            formNote: "Ελέγξτε και στείλτε το προσχέδιο από την εφαρμογή email σας.",
+            emailLabel: "Διεύθυνση email",
             subjectPrefix: "Μήνυμα από το site του DataGate",
         },
         about: {
