@@ -108,7 +108,7 @@ function draw(ctx: CanvasRenderingContext2D, time: number) {
     ctx.globalAlpha = 1;
 }
 
-export function NetworkGlobe() {
+export function NetworkGlobe({ festive = false }: { festive?: boolean }) {
     const canvas = useRef<HTMLCanvasElement>(null);
     const elapsed = useRef(0);
     useEffect(() => {
@@ -147,6 +147,29 @@ export function NetworkGlobe() {
     }, []);
     return (
         <div className={styles.globe}>
+            {festive && (
+                <div aria-hidden="true" className={styles.trimmings}>
+                    <span className={styles.ornament} />
+                    <svg className={styles.bow} viewBox="-70 -30 140 86">
+                        <defs>
+                            <linearGradient id="ribbon" x2="0" y2="1">
+                                <stop stopColor="#ff8792" />
+                                <stop offset=".35" stopColor="#f33650" />
+                                <stop offset="1" stopColor="#990f39" />
+                            </linearGradient>
+                        </defs>
+                        {[1, -1].map(side => (
+                            <g key={side} transform={`scale(${side} 1)`}>
+                                <path fill="url(#ribbon)" d="M0 5Q15 36 42 53L40 34L60 32Q28 23 10 0Z" />
+                                <path fill="url(#ribbon)" d="M4 -4C49 -42 62 -31 65 6S22 13 4 9Z" />
+                                <path fill="#920d32" d="M13 4Q53 -11 61 8Q61 24 13 4" />
+                            </g>
+                        ))}
+                        <rect x="-12" y="-10" width="24" height="26" rx="8" fill="url(#ribbon)" />
+                    </svg>
+                    <i /><i /><i /><i />
+                </div>
+            )}
             <canvas aria-hidden="true" ref={canvas} width="1080" height="920" />
         </div>
     );
