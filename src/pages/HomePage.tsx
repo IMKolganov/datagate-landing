@@ -1,10 +1,11 @@
+import { WinterForest } from "../components/Decorations";
 import { DashboardPreview } from "../components/DashboardPreview";
 import { ActionIcon } from "../components/ActionIcon";
 import { NetworkGlobe } from "../components/NetworkGlobe";
 import { PlatformIcon } from "../components/PlatformIcon";
 import { RepositoryStats } from "../components/RepositoryStats";
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 import { detectPlatform, getLatestReleaseHref, isDownloadPlatformId } from "../constants/downloads";
 import { ROUTES } from "../constants/routes";
 import { DASHBOARD_LIVE_URL } from "../constants/dashboard";
@@ -49,6 +50,7 @@ function detectDownloadTarget(downloadItems: DownloadItem[], releases: Releases)
 
 export function HomePage(): React.JSX.Element {
     const { t } = useLanguage();
+    const holidayYear = useOutletContext<number | null>();
     const releases = useReleases();
     const downloadTarget = detectDownloadTarget(t.download.items, releases);
     const [node, setNode] = React.useState(0);
@@ -61,9 +63,19 @@ export function HomePage(): React.JSX.Element {
     return (
         <div className={styles.landing}>
             <section className={`${styles.slide} ${styles.heroSlide}`}>
+                {holidayYear && <WinterForest />}
                 <div className={styles.slideInner}>
                     <div className={styles.heroCopy}>
-                        <span className={styles.eyebrow}>{t.home.eyebrow}</span>
+                        <span className={styles.eyebrow}>
+                            {holidayYear ? (
+                                <span className={styles.greeting}>
+                                    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M9 3Q10 12 18 13Q10 14 9 23Q8 14 0 13Q8 12 9 3M19 0Q20 5 24 6Q20 7 19 12Q18 7 14 6Q18 5 19 0" />
+                                    </svg>
+                                    {t.home.greeting.replace("{year}", String(holidayYear))}
+                                </span>
+                            ) : t.home.eyebrow}
+                        </span>
                         <h1 className={styles.title}>{t.home.title}</h1>
                         <p className={styles.subtitle}>{t.home.subtitle}</p>
                         <div className={styles.actions}>
@@ -89,7 +101,7 @@ export function HomePage(): React.JSX.Element {
                             </Link>
                         </div>
                     </div>
-                    <NetworkGlobe />
+                    <NetworkGlobe festive={Boolean(holidayYear)} />
                 </div>
             </section>
 

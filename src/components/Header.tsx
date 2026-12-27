@@ -15,7 +15,9 @@ const LANGUAGE_LABELS: Record<Language, string> = {
     el: "EL",
 };
 
-export function Header(): React.JSX.Element {
+type HeaderProps = { festive: boolean; onToggleFestive?: () => void };
+
+export function Header({ festive, onToggleFestive }: HeaderProps): React.JSX.Element {
     const [menuOpen, setMenuOpen] = useState(false);
     const [languageOpen, setLanguageOpen] = useState(false);
     const { language, setLanguage, t } = useLanguage();
@@ -41,12 +43,33 @@ export function Header(): React.JSX.Element {
                     <Link to={ROUTES.HOME} className={styles.logo} onClick={closeMenu}>
                         <span className={styles.logoMark}>
                             <img src="/favicon.png" alt="DataGate logo" className={styles.logoIcon} />
+                            {festive && (
+                                <svg className={styles.hat} aria-hidden="true" viewBox="0 0 42 26">
+                                    <path fill="#d82747" d="M3 19Q9 -5 28 3L38 15L25 10L30 20Z" />
+                                    <path fill="#ff5864" d="M6 17Q12 1 24 3Q13 6 13 17Z" />
+                                    <g fill="#fff" stroke="#cfdef0">
+                                        <rect x="1" y="16" width="31" height="8" rx="4" />
+                                        <circle cx="37" cy="15" r="4.3" />
+                                    </g>
+                                </svg>
+                            )}
                         </span>
                         <span className={styles.logoCopy}>
                             <span className={styles.logoText}>DataGate</span>
                             <span className={styles.logoTag}>{t.header.logoTag}</span>
                         </span>
                     </Link>
+                    {onToggleFestive && (
+                        <button type="button" className={styles.themeToggle} aria-pressed={festive}
+                            aria-label={t.header.newYear} title={t.header.newYear} onClick={onToggleFestive}>
+                            <svg aria-hidden="true" width="21" height="21" viewBox="-12 -12 24 24"
+                                fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+                                {[0, 60, 120, 180, 240, 300].map(angle => (
+                                    <path key={angle} transform={`rotate(${angle})`} d="M0 0V-11M-3 -8L0 -5 3 -8" />
+                                ))}
+                            </svg>
+                        </button>
+                    )}
                 </div>
 
                 <button

@@ -1,0 +1,60 @@
+.decorations {
+    position: relative;
+    height: 28px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.decorations[data-home] { height: 0; }
+
+.snow {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    color: #d7efff;
+}
+
+[data-theme="light"] .snow {
+    color: #67b4ea;
+}
+
+.snow::before, .snow::after {
+    content: "";
+    position: absolute;
+    inset: -360px -60px 0;
+    background:
+        radial-gradient(circle at 12% 18%, currentColor 1px, transparent 2px),
+        radial-gradient(circle at 40% 72%, currentColor 1.5px, transparent 3px),
+        radial-gradient(circle at 68% 42%, currentColor 1px, transparent 2px),
+        radial-gradient(circle at 93% 94%, currentColor 1px, transparent 1.8px);
+    background-size: 314px 360px;
+    opacity: .48;
+}
+
+.snow::after {
+    background-size: 221px 180px;
+    opacity: .25;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .snow::before { animation: fall 10s linear infinite; }
+    .snow::after { animation: fall 18s -7s linear infinite; }
+}
+
+@keyframes fall {
+    from { transform: translateY(0); }
+    50% { transform: translate(40px, 180px); }
+    to { transform: translateY(360px); }
+}
+
+.forest {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    fill: #224774;
+    mask-image: linear-gradient(to right, black, #0007 30%, #0008 70%, black);
+}
+
+[data-theme="light"] .forest { fill: #90b8d5; }
