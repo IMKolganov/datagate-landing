@@ -38,6 +38,7 @@ export type Translation = {
         nav: NavLabels;
         github: string;
         getDataGate: string;
+        newYear: string;
         themeLight: string;
         themeDark: string;
     };
@@ -61,6 +62,7 @@ export type Translation = {
         architecture: string;
         details: [string, string, string, string];
         updated: string;
+        greeting: string;
         eyebrow: string;
         title: string;
         subtitle: string;
@@ -224,6 +226,7 @@ export const translations: Record<Language, Translation> = {
             },
             github: "GitHub",
             getDataGate: "Скачать",
+            newYear: "Новогодняя тема",
             themeLight: "Светлая тема",
             themeDark: "Тёмная тема",
         },
@@ -248,6 +251,7 @@ export const translations: Record<Language, Translation> = {
             architecture: "Как работает DataGate",
             details: ["Приложение подключается к выбранному VPN-серверу по OpenVPN или Xray.", "VPN-сервер принимает соединения и передаёт трафик. Сервер можно развернуть самостоятельно.", "В панели Monitor вы управляете доступом, сертификатами и квотами. Через REST API эти действия можно автоматизировать.", "Через Telegram-бота можно получить конфигурацию VPN и управлять своими файлами."],
             updated: "Обновлено",
+            greeting: "С Новым {year} годом!",
             eyebrow: "Open-source VPN-платформа",
             title: "Ваш VPN на ваших условиях",
             subtitle: "Подключайтесь через приложение DataGate или разверните свой сервер. Управляйте OpenVPN и Xray из одной панели.",
@@ -446,7 +450,7 @@ export const translations: Record<Language, Translation> = {
             cookiesLead: "На сайте используются следующие категории хранения:",
             cookiesItems: [
                 "Необходимые: запись вашего выбора по cookies (ключ datagate-consent)",
-                "Предпочтения (только с согласия): выбранная тема (datagate-theme) и язык интерфейса (datagate-language)",
+                "Предпочтения (только с согласия): выбранная тема (datagate-theme, datagate-new-year) и язык интерфейса (datagate-language)",
             ],
             notCollectLead: "Мы НЕ собираем:",
             notCollectItems: [
@@ -542,6 +546,7 @@ export const translations: Record<Language, Translation> = {
             },
             github: "GitHub",
             getDataGate: "Get DataGate",
+            newYear: "New Year theme",
             themeLight: "Light theme",
             themeDark: "Dark theme",
         },
@@ -566,6 +571,7 @@ export const translations: Record<Language, Translation> = {
             architecture: "How DataGate works",
             details: ["The app connects to the selected VPN server using OpenVPN or Xray.", "The VPN server accepts connections and routes traffic. You can run it on your own infrastructure.", "Manage access, certificates and quotas in Monitor or automate these tasks through its REST API.", "Use the Telegram bot to get a VPN configuration and manage your files."],
             updated: "Updated",
+            greeting: "Happy New Year {year}!",
             eyebrow: "Open-source VPN platform",
             title: "Your VPN, on your terms",
             subtitle: "Connect with the DataGate app or host your own server. Manage OpenVPN and Xray from one dashboard.",
@@ -764,7 +770,7 @@ export const translations: Record<Language, Translation> = {
             cookiesLead: "The website uses the following storage categories:",
             cookiesItems: [
                 "Essential: your cookie consent choice (datagate-consent key)",
-                "Preferences (with consent only): selected theme (datagate-theme) and interface language (datagate-language)",
+                "Preferences (with consent only): selected theme (datagate-theme, datagate-new-year) and interface language (datagate-language)",
             ],
             notCollectLead: "We do NOT collect:",
             notCollectItems: [
@@ -860,6 +866,7 @@ export const translations: Record<Language, Translation> = {
             },
             github: "GitHub",
             getDataGate: "Télécharger",
+            newYear: "Thème du Nouvel An",
             themeLight: "Thème clair",
             themeDark: "Thème sombre",
         },
@@ -884,6 +891,7 @@ export const translations: Record<Language, Translation> = {
             architecture: "Comment fonctionne DataGate",
             details: ["L’application se connecte au serveur VPN choisi via OpenVPN ou Xray.", "Le serveur VPN accepte les connexions et achemine le trafic. Vous pouvez l’héberger vous-même.", "Gérez les accès, certificats et quotas dans Monitor ou automatisez ces tâches via son API REST.", "Le bot Telegram permet de récupérer une configuration VPN et de gérer vos fichiers."],
             updated: "Mise à jour",
+            greeting: "Bonne année {year} !",
             eyebrow: "Plateforme VPN open source",
             title: "Votre VPN, à vos conditions",
             subtitle: "Connectez-vous avec DataGate ou hébergez votre propre serveur. Gérez OpenVPN et Xray depuis une seule interface.",
@@ -1082,7 +1090,7 @@ export const translations: Record<Language, Translation> = {
             cookiesLead: "Le site utilise les catégories de stockage suivantes :",
             cookiesItems: [
                 "Essentiels : votre choix de consentement aux cookies (clé datagate-consent)",
-                "Préférences (avec consentement uniquement) : thème sélectionné (datagate-theme) et langue de l'interface (datagate-language)",
+                "Préférences (avec consentement uniquement) : thème sélectionné (datagate-theme, datagate-new-year) et langue de l'interface (datagate-language)",
             ],
             notCollectLead: "Nous ne collectons PAS :",
             notCollectItems: [
@@ -1178,6 +1186,7 @@ export const translations: Record<Language, Translation> = {
             },
             github: "GitHub",
             getDataGate: "Download",
+            newYear: "Neujahrsdesign",
             themeLight: "Helles Design",
             themeDark: "Dunkles Design",
         },
@@ -1202,6 +1211,7 @@ export const translations: Record<Language, Translation> = {
             architecture: "So funktioniert DataGate",
             details: ["Die App verbindet sich über OpenVPN oder Xray mit dem ausgewählten VPN-Server.", "Der VPN-Server nimmt Verbindungen an und leitet den Datenverkehr weiter. Sie können ihn selbst hosten.", "Verwalten Sie Zugänge, Zertifikate und Kontingente in Monitor oder automatisieren Sie diese Aufgaben über die REST-API.", "Mit dem Telegram-Bot können Sie eine VPN-Konfiguration abrufen und Ihre Dateien verwalten."],
             updated: "Aktualisiert",
+            greeting: "Frohes neues Jahr {year}!",
             eyebrow: "Open-Source-VPN-Plattform",
             title: "Ihr VPN, Ihre Regeln",
             subtitle: "Verbinden Sie sich mit DataGate oder betreiben Sie Ihren eigenen Server. Verwalten Sie OpenVPN und Xray an einem Ort.",
@@ -1400,7 +1410,7 @@ export const translations: Record<Language, Translation> = {
             cookiesLead: "Die Website verwendet folgende Speicherkategorien:",
             cookiesItems: [
                 "Notwendig: Ihre Cookie-Einwilligung (Schlüssel datagate-consent)",
-                "Präferenzen (nur mit Einwilligung): gewähltes Theme (datagate-theme) und Sprache (datagate-language)",
+                "Präferenzen (nur mit Einwilligung): gewähltes Theme (datagate-theme, datagate-new-year) und Sprache (datagate-language)",
             ],
             notCollectLead: "Wir erfassen NICHT:",
             notCollectItems: [
@@ -1496,6 +1506,7 @@ export const translations: Record<Language, Translation> = {
             },
             github: "GitHub",
             getDataGate: "Λήψη",
+            newYear: "Πρωτοχρονιάτικο θέμα",
             themeLight: "Φωτεινό θέμα",
             themeDark: "Σκοτεινό θέμα",
         },
@@ -1520,6 +1531,7 @@ export const translations: Record<Language, Translation> = {
             architecture: "Πώς λειτουργεί το DataGate",
             details: ["Η εφαρμογή συνδέεται στον επιλεγμένο διακομιστή VPN μέσω OpenVPN ή Xray.", "Ο διακομιστής VPN δέχεται συνδέσεις και προωθεί την κίνηση. Μπορείτε να τον φιλοξενήσετε στη δική σας υποδομή.", "Διαχειριστείτε την πρόσβαση, τα πιστοποιητικά και τα όρια μέσω του Monitor ή αυτοματοποιήστε τις εργασίες μέσω του REST API.", "Με το bot του Telegram μπορείτε να λάβετε ρυθμίσεις VPN και να διαχειριστείτε τα αρχεία σας."],
             updated: "Ενημέρωση",
+            greeting: "Καλή χρονιά {year}!",
             eyebrow: "Open-source VPN πλατφόρμα",
             title: "Το VPN με τους δικούς σας όρους",
             subtitle: "Συνδεθείτε με το DataGate ή στήστε τον δικό σας διακομιστή. Διαχειριστείτε OpenVPN και Xray από έναν πίνακα.",
@@ -1718,7 +1730,7 @@ export const translations: Record<Language, Translation> = {
             cookiesLead: "Ο ιστότοπος χρησιμοποιεί τις ακόλουθες κατηγορίες αποθήκευσης:",
             cookiesItems: [
                 "Απαραίτητα: η επιλογή συγκατάθεσης cookies (κλειδί datagate-consent)",
-                "Προτιμήσεις (μόνο με συγκατάθεση): επιλεγμένο θέμα (datagate-theme) και γλώσσα διεπαφής (datagate-language)",
+                "Προτιμήσεις (μόνο με συγκατάθεση): επιλεγμένο θέμα (datagate-theme, datagate-new-year) και γλώσσα διεπαφής (datagate-language)",
             ],
             notCollectLead: "ΔΕΝ συλλέγουμε:",
             notCollectItems: [

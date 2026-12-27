@@ -459,3 +459,31 @@
         font-size: 1rem;
     }
 }
+
+.logoMark:has(.hat) {
+    position: relative;
+}
+
+.hat {
+    position: absolute;
+    width: 122%;
+    left: -22%;
+    top: -40%;
+    transform: rotate(-15deg);
+    filter: drop-shadow(0 2px 2px #09244044);
+}
+
+.brandCluster .themeToggle {
+    width: 42px;
+    min-height: 42px;
+}
+
+.themeToggle[aria-pressed="true"] {
+    color: var(--accent-fg);
+    background: var(--accent-chip-bg);
+    border-color: var(--accent-btn-border);
+}
+
+@media (min-width: 1121px) and (max-width: 1250px) {
+    .brandCluster:has(button) .logoTag { display: none; }
+}

@@ -1,7 +1,9 @@
+import { NEW_YEAR_KEY } from "../theme/newYear";
+
 export const CONSENT_STORAGE_KEY = "datagate-consent";
 export const CONSENT_VERSION = 1;
 
-export const PREFERENCE_STORAGE_KEYS = ["datagate-theme", "datagate-language"] as const;
+export const PREFERENCE_STORAGE_KEYS = ["datagate-theme", "datagate-language", NEW_YEAR_KEY] as const;
 
 export type StoredConsent = {
     version: number;
